@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="360" viewBox="0 0 360 360" fill="none">
+  <defs>
+    <radialGradient id="skyGlowBear" cx="50%" cy="46%" r="54%">
+      <stop offset="0%" stop-color="#272042" />
+      <stop offset="55%" stop-color="#0F162E" />
+      <stop offset="100%" stop-color="#070B19" />
+    </radialGradient>
+    <radialGradient id="sparkAura" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FAF6EE" stop-opacity="1" />
+      <stop offset="35%" stop-color="#F7D060" stop-opacity="0.85" />
+      <stop offset="70%" stop-color="#FF9F45" stop-opacity="0.28" />
+      <stop offset="100%" stop-color="#FF9F45" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="bearFur" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#B87A4B" />
+      <stop offset="100%" stop-color="#7D4A28" />
+    </linearGradient>
+    <linearGradient id="goldScarf" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#F7D060" />
+      <stop offset="50%" stop-color="#FF9F45" />
+      <stop offset="100%" stop-color="#F7D060" />
+    </linearGradient>
+    <linearGradient id="partyHat" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F7D060" />
+      <stop offset="100%" stop-color="#D97706" />
+    </linearGradient>
+  </defs>
+
+  <rect width="360" height="360" rx="28" fill="url(#skyGlowBear)" />
+
+  <!-- Warm bokeh stars -->
+  <circle cx="58" cy="68" r="10" fill="#F7D060" opacity="0.14" />
+  <circle cx="305" cy="76" r="14" fill="#FF9F45" opacity="0.14" />
+  <circle cx="78" cy="272" r="12" fill="#F472B6" opacity="0.12" />
+  <circle cx="294" cy="288" r="16" fill="#F7D060" opacity="0.12" />
+  <circle cx="92" cy="112" r="2.5" fill="#FAF6EE" opacity="0.8" />
+  <circle cx="268" cy="54" r="2" fill="#F7D060" opacity="0.85" />
+  <circle cx="48" cy="186" r="2" fill="#F7D060" opacity="0.7" />
+
+  <!-- Bear body -->
+  <ellipse cx="176" cy="264" rx="74" ry="70" fill="url(#bearFur)" />
+  <ellipse cx="176" cy="272" rx="44" ry="46" fill="#E8C7A1" opacity="0.85" />
+
+  <!-- Left and right arms -->
+  <ellipse cx="114" cy="252" rx="22" ry="36" transform="rotate(24 114 252)" fill="#8C542F" />
+  <ellipse cx="238" cy="236" rx="21" ry="38" transform="rotate(-38 238 236)" fill="#9A5E36" />
+
+  <!-- Ears -->
+  <circle cx="122" cy="126" r="26" fill="#8C542F" />
+  <circle cx="122" cy="126" r="14" fill="#E8C7A1" />
+  <circle cx="230" cy="126" r="26" fill="#8C542F" />
+  <circle cx="230" cy="126" r="14" fill="#E8C7A1" />
+
+  <!-- Head -->
+  <circle cx="176" cy="172" r="64" fill="url(#bearFur)" />
+
+  <!-- Party Hat -->
+  <polygon points="150,116 178,44 206,116" fill="url(#partyHat)" />
+  <path d="M159 94 L197 94" stroke="#FAF6EE" stroke-width="4" stroke-linecap="round" opacity="0.85" />
+  <path d="M167 74 L189 74" stroke="#F472B6" stroke-width="4" stroke-linecap="round" opacity="0.9" />
+  <circle cx="178" cy="42" r="9" fill="#FAF6EE" />
+
+  <!-- Muzzle & sweet face -->
+  <ellipse cx="176" cy="186" rx="28" ry="22" fill="#FAF6EE" />
+  <ellipse cx="176" cy="177" rx="9" ry="6.5" fill="#2A1810" />
+  <path d="M176 184 V192 M168 193 Q176 200 184 193" stroke="#2A1810" stroke-width="2.6" stroke-linecap="round" fill="none" />
+
+  <!-- Eyes & rosy cheeks -->
+  <circle cx="151" cy="164" r="5.5" fill="#1E130D" />
+  <circle cx="149.5" cy="162" r="1.8" fill="#FAF6EE" />
+  <circle cx="201" cy="164" r="5.5" fill="#1E130D" />
+  <circle cx="199.5" cy="162" r="1.8" fill="#FAF6EE" />
+  <ellipse cx="136" cy="178" rx="10" ry="6" fill="#F472B6" opacity="0.48" />
+  <ellipse cx="216" cy="178" rx="10" ry="6" fill="#F472B6" opacity="0.48" />
+
+  <!-- Knitted Champagne Scarf -->
+  <path d="M124 216 Q176 238 228 216 Q234 236 222 244 Q176 260 130 244 Q118 236 124 216 Z" fill="url(#goldScarf)" />
+  <rect x="192" y="232" width="24" height="52" rx="8" fill="#F7D060" />
+  <path d="M192 250 H216 M192 266 H216" stroke="#D97706" stroke-width="2.5" opacity="0.6" />
+
+  <!-- Sparkler stick & radiant burst -->
+  <line x1="252" y1="214" x2="288" y2="146" stroke="#CBD5E8" stroke-width="3.2" stroke-linecap="round" />
+  <circle cx="288" cy="146" r="46" fill="url(#sparkAura)" />
+  <g stroke="#FAF6EE" stroke-width="2.2" stroke-linecap="round">
+    <line x1="288" y1="116" x2="288" y2="132" />
+    <line x1="288" y1="160" x2="288" y2="176" />
+    <line x1="258" y1="146" x2="274" y2="146" />
+    <line x1="302" y1="146" x2="318" y2="146" />
+    <line x1="267" y1="125" x2="278" y2="136" stroke="#F7D060" />
+    <line x1="298" y1="156" x2="309" y2="167" stroke="#F7D060" />
+    <line x1="309" y1="125" x2="298" y2="136" stroke="#FF9F45" />
+    <line x1="278" y1="156" x2="267" y2="167" stroke="#FF9F45" />
+  </g>
+  <circle cx="288" cy="146" r="7" fill="#FAF6EE" />
+</svg>

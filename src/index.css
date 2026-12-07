@@ -1,0 +1,123 @@
+@import "tailwindcss";
+
+:root {
+  --bg-midnight: #070B19;
+  --bg-velvet: #0F162E;
+  --accent-gold: #F7D060;
+  --accent-amber: #FF9F45;
+  --accent-rose: #F472B6;
+  --text-ivory: #FAF6EE;
+  --text-starlight: #CBD5E8;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    overflow-x: hidden;
+    background-color: var(--bg-midnight);
+    color: var(--text-ivory);
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  a[href],
+  button:not(:disabled),
+  summary,
+  select,
+  label[for],
+  input[type="radio"],
+  input[type="checkbox"],
+  [role="button"],
+  [role="tab"] {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-gold);
+    outline-offset: 3px;
+  }
+}
+
+.font-display {
+  font-family: "Cormorant Garamond", Georgia, serif;
+}
+
+.font-clock {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Interactive press response */
+.press-scale {
+  transition: transform 160ms var(--ease-out), background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+}
+
+.press-scale:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .hover-lift {
+    transition: transform 220ms var(--ease-out), border-color 220ms ease;
+  }
+  .hover-lift:hover {
+    transform: translateY(-3px);
+  }
+}
+
+/* Modal entrance from scale(0.95) rather than scale(0) */
+@keyframes modalReveal {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.modal-reveal {
+  animation: modalReveal 240ms var(--ease-out) forwards;
+}
+
+/* Subtle lantern ambient shimmer (respects reduced motion) */
+@keyframes gentleGlow {
+  0%,
+  100% {
+    opacity: 0.72;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.lantern-shimmer {
+  animation: gentleGlow 4.5s ease-in-out infinite;
+}
+
+.motion-paused .lantern-shimmer,
+.motion-paused .animate-ping,
+.motion-paused .animate-pulse {
+  animation: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .lantern-shimmer,
+  .modal-reveal {
+    animation: none !important;
+  }
+  .hover-lift:hover {
+    transform: none !important;
+  }
+}

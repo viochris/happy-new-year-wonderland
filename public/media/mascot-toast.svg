@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="360" viewBox="0 0 360 360" fill="none">
+  <defs>
+    <radialGradient id="toastSky" cx="50%" cy="44%" r="56%">
+      <stop offset="0%" stop-color="#291D3D" />
+      <stop offset="58%" stop-color="#0F162E" />
+      <stop offset="100%" stop-color="#070B19" />
+    </radialGradient>
+    <linearGradient id="champagneGold" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFEBA1" />
+      <stop offset="100%" stop-color="#F7D060" />
+    </linearGradient>
+    <linearGradient id="crystalGlass" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FAF6EE" stop-opacity="0.34" />
+      <stop offset="100%" stop-color="#CBD5E8" stop-opacity="0.12" />
+    </linearGradient>
+  </defs>
+
+  <rect width="360" height="360" rx="28" fill="url(#toastSky)" />
+
+  <!-- Warm clink burst aura -->
+  <circle cx="180" cy="112" r="64" fill="#F7D060" opacity="0.15" />
+
+  <!-- Left Champagne Flute (tilted right) -->
+  <g transform="rotate(-14 146 210)">
+    <path d="M122 86 H166 L157 186 Q155 206 144 206 Q133 206 131 186 Z" fill="url(#crystalGlass)" stroke="#FAF6EE" stroke-opacity="0.65" stroke-width="2.2" />
+    <path d="M125 122 H163 L157 184 Q155 201 144 201 Q133 201 131 184 Z" fill="url(#champagneGold)" opacity="0.9" />
+    <line x1="144" y1="206" x2="144" y2="288" stroke="#FAF6EE" stroke-opacity="0.7" stroke-width="3.5" />
+    <ellipse cx="144" cy="292" rx="28" ry="6" fill="#FAF6EE" fill-opacity="0.45" />
+    <circle cx="141" cy="166" r="2.5" fill="#FAF6EE" />
+    <circle cx="149" cy="148" r="2" fill="#FAF6EE" />
+    <circle cx="140" cy="134" r="2.2" fill="#FAF6EE" />
+  </g>
+
+  <!-- Right Champagne Flute (tilted left) -->
+  <g transform="rotate(14 214 210)">
+    <path d="M194 86 H238 L229 186 Q227 206 216 206 Q205 206 203 186 Z" fill="url(#crystalGlass)" stroke="#FAF6EE" stroke-opacity="0.65" stroke-width="2.2" />
+    <path d="M197 122 H235 L229 184 Q227 201 216 201 Q205 201 203 184 Z" fill="url(#champagneGold)" opacity="0.9" />
+    <line x1="216" y1="206" x2="216" y2="288" stroke="#FAF6EE" stroke-opacity="0.7" stroke-width="3.5" />
+    <ellipse cx="216" cy="292" rx="28" ry="6" fill="#FAF6EE" fill-opacity="0.45" />
+    <circle cx="212" cy="164" r="2.5" fill="#FAF6EE" />
+    <circle cx="220" cy="146" r="2" fill="#FAF6EE" />
+    <circle cx="215" cy="132" r="2.2" fill="#FAF6EE" />
+  </g>
+
+  <!-- Clink Starlight Rays -->
+  <g stroke="#F7D060" stroke-width="2.8" stroke-linecap="round">
+    <line x1="180" y1="54" x2="180" y2="72" />
+    <line x1="154" y1="64" x2="165" y2="77" stroke="#FF9F45" />
+    <line x1="206" y1="64" x2="195" y2="77" stroke="#FF9F45" />
+    <line x1="144" y1="84" x2="158" y2="88" stroke="#FAF6EE" />
+    <line x1="216" y1="84" x2="202" y2="88" stroke="#FAF6EE" />
+  </g>
+
+  <!-- Confetti Ribbons -->
+  <path d="M62 114 Q76 128 66 144" stroke="#F472B6" stroke-width="4" stroke-linecap="round" fill="none" />
+  <path d="M294 118 Q280 134 292 150" stroke="#F7D060" stroke-width="4" stroke-linecap="round" fill="none" />
+  <circle cx="88" cy="212" r="4" fill="#FF9F45" opacity="0.85" />
+  <circle cx="276" cy="220" r="4" fill="#F472B6" opacity="0.85" />
+  <rect x="74" y="84" width="10" height="5" rx="2" transform="rotate(-24 74 84)" fill="#F7D060" />
+  <rect x="276" y="86" width="10" height="5" rx="2" transform="rotate(28 276 86)" fill="#F472B6" />
+</svg>
