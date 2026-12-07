@@ -28,7 +28,9 @@ describe('greeting URL params', () => {
       to: 'Maya',
       from: 'Alex',
       msg: 'Wishing you bright days ahead',
-      mood: 'sky-lanterns',
+      mood: 'rose-champagne',
+      font: 'great-vibes',
+      seal: 'lantern',
     })
     const search = url.slice(url.indexOf('?'))
     const parsed = parseGreetingParams(search)
@@ -37,12 +39,22 @@ describe('greeting URL params', () => {
     expect(parsed.to).toBe('Maya')
     expect(parsed.from).toBe('Alex')
     expect(parsed.msg).toBe('Wishing you bright days ahead')
-    expect(parsed.mood).toBe('sky-lanterns')
+    expect(parsed.mood).toBe('rose-champagne')
+    expect(parsed.font).toBe('great-vibes')
+    expect(parsed.seal).toBe('lantern')
   })
 
-  it('falls back safely when mood is invalid or params are empty', () => {
-    const parsed = parseGreetingParams('?mood=invalid-theme')
-    expect(parsed.mood).toBe('midnight-gold')
-    expect(parsed.hasCustomParams).toBe(false)
+  it('supports legacy mood aliases and falls back safely on invalid values', () => {
+    const legacy = parseGreetingParams('?mood=sky-lanterns&font=caveat&seal=clock')
+    expect(legacy.mood).toBe('lantern-amber')
+    expect(legacy.font).toBe('caveat')
+    expect(legacy.seal).toBe('clock')
+    expect(legacy.hasCustomParams).toBe(true)
+
+    const invalid = parseGreetingParams('?mood=invalid&font=bad&seal=nope')
+    expect(invalid.mood).toBe('midnight-gold')
+    expect(invalid.font).toBe('great-vibes')
+    expect(invalid.seal).toBe('starburst')
+    expect(invalid.hasCustomParams).toBe(false)
   })
 })

@@ -14,6 +14,7 @@ export interface FireworksCanvasHandle {
 interface FireworksCanvasProps {
   motionPaused: boolean
   isMidnightMode: boolean
+  festiveSky?: boolean
 }
 
 interface Star {
@@ -65,7 +66,7 @@ const PALETTE = ['#F7D060', '#FF9F45', '#F472B6', '#FAF6EE']
 export const FireworksCanvas = forwardRef<
   FireworksCanvasHandle,
   FireworksCanvasProps
->(function FireworksCanvas({ motionPaused, isMidnightMode }, ref) {
+>(function FireworksCanvas({ motionPaused, isMidnightMode, festiveSky = true }, ref) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null)
   const starsRef = useRef<Star[]>([])
   const rocketsRef = useRef<Rocket[]>([])
@@ -74,10 +75,12 @@ export const FireworksCanvas = forwardRef<
   const rafRef = useRef<number | null>(null)
   const motionPausedRef = useRef(motionPaused)
   const midnightRef = useRef(isMidnightMode)
+  const festiveSkyRef = useRef(festiveSky)
   const lastSparklerTimeRef = useRef(0)
 
   motionPausedRef.current = motionPaused
   midnightRef.current = isMidnightMode
+  festiveSkyRef.current = festiveSky
 
   const spawnBurstAt = (x: number, y: number, playAudio = true) => {
     const patternPick = Math.random()
@@ -257,9 +260,13 @@ export const FireworksCanvas = forwardRef<
         ctx.fill()
       })
 
-      // Ambient gentle fireworks in Midnight Mode
+      // Ambient gentle fireworks in Midnight / Festive Mode
       ambientTimer += 1
-      const interval = midnightRef.current ? 75 : 220
+      const interval = midnightRef.current
+        ? 65
+        : festiveSkyRef.current
+          ? 145
+          : 280
       if (ambientTimer >= interval && rocketsRef.current.length < 4) {
         ambientTimer = 0
         launchRocketToward(undefined, undefined, false)

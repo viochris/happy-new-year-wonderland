@@ -1,4 +1,6 @@
 import type { GreetingCardData } from '../utils/cardParams'
+import { assetUrl } from '../utils/assetUrl'
+import { CardFiligree } from './GalaDecorations'
 import { SparklerGlyph, WaxSealGlyph } from './Icons'
 
 interface EntranceCurtainProps {
@@ -19,78 +21,65 @@ export function EntranceCurtain({
       role="dialog"
       aria-modal="true"
       aria-labelledby="curtain-heading"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#070B19]/96 px-5 py-8 text-[#FAF6EE]"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#070B19]/94 px-4 py-6 text-[#FAF6EE] backdrop-blur-sm"
     >
-      <div className="relative w-full max-w-xl rounded-2xl border border-[#F7D060]/35 bg-[#0F162E] px-6 py-10 text-center shadow-2xl sm:px-10 sm:py-12">
-        {/* Warm rooftop string lights crest */}
-        <svg
-          viewBox="0 0 360 44"
-          className="mx-auto mb-5 h-9 w-64 text-[#F7D060]"
-          aria-hidden="true"
-        >
-          <path
-            d="M10 10 Q180 34 350 10"
-            fill="none"
-            stroke="currentColor"
-            strokeOpacity="0.45"
-            strokeWidth="1.5"
-          />
-          {[36, 94, 152, 208, 266, 324].map((cx, i) => (
-            <circle
-              key={cx}
-              cx={cx}
-              cy={i === 2 || i === 3 ? 21 : i === 1 || i === 4 ? 18 : 13}
-              r="4.2"
-              fill={i % 2 === 0 ? '#F7D060' : '#FF9F45'}
-            />
-          ))}
-        </svg>
+      <div className="modal-reveal relative w-full max-w-xl overflow-hidden rounded-2xl border border-[#F7D060]/45 bg-gradient-to-b from-[#131936] to-[#090D1F] px-6 py-9 text-center shadow-2xl sm:px-10 sm:py-11">
+        <CardFiligree />
 
-        <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-full border border-[#F7D060]/40 bg-[#070B19]/80 text-[#F7D060]">
-          <WaxSealGlyph className="h-7 w-7" />
+        {/* Crossed Champagne Ribbon Accent */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-14 h-px bg-gradient-to-r from-transparent via-[#F7D060]/45 to-transparent"
+        />
+
+        {/* Circular Watch Crest */}
+        <div className="mx-auto mb-4 h-20 w-20 overflow-hidden rounded-full border-2 border-[#F7D060]/65 bg-[#070B19] p-1 shadow-lg">
+          <img
+            src={assetUrl('media/mascot-clock.svg')}
+            alt="Antique midnight pocket watch mascot welcoming the New Year"
+            width={80}
+            height={80}
+            className="h-full w-full rounded-full object-cover"
+          />
         </div>
 
-        {sharedGreeting.hasCustomParams ? (
-          <>
-            <p className="text-sm font-medium tracking-wide text-[#F7D060]">
-              A Midnight Keepsake for {sharedGreeting.to}
-            </p>
-            <h1
-              id="curtain-heading"
-              className="font-display mt-2 text-4xl font-semibold leading-tight text-[#FAF6EE] sm:text-5xl"
-            >
-              Warm Wishes from{' '}
-              <span className="italic text-[#F7D060]">{sharedGreeting.from}</span>
-            </h1>
-            <p className="mx-auto mt-4 max-w-md text-base leading-relaxed text-[#CBD5E8]">
-              Step onto the lantern-lit rooftop to unseal your New Year card, launch
-              midnight fireworks, and hear Auld Lang Syne.
-            </p>
-          </>
-        ) : (
-          <>
-            <p className="text-sm font-medium tracking-wide text-[#F7D060]">
-              New Year&apos;s Eve Celebration · {upcomingYear}
-            </p>
-            <h1
-              id="curtain-heading"
-              className="font-display mt-2 text-4xl font-semibold leading-tight text-[#FAF6EE] sm:text-5xl"
-            >
-              Step Out Under the{' '}
-              <span className="italic text-[#F7D060]">Midnight Sky</span>
-            </h1>
-            <p className="mx-auto mt-4 max-w-md text-base leading-relaxed text-[#CBD5E8]">
-              Count down to January 1 with gentle music, interactive sky fireworks,
-              floating wish lanterns, and heartfelt cards to share.
-            </p>
-          </>
-        )}
+        <p className="font-hand text-xl font-semibold text-[#FF9F45]">
+          {sharedGreeting.hasCustomParams
+            ? `A Personal Midnight Invitation for ${sharedGreeting.to}`
+            : `Midnight Gala Observatory · ${upcomingYear}`}
+        </p>
 
-        <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+        <h1
+          id="curtain-heading"
+          className="font-editorial mt-1.5 text-3xl font-bold leading-tight text-[#FAF6EE] sm:text-5xl"
+        >
+          {sharedGreeting.hasCustomParams ? (
+            <>
+              Warm Wishes from{' '}
+              <span className="font-calligraphy block pt-1 text-5xl font-normal text-[#F7D060] sm:text-6xl">
+                {sharedGreeting.from}
+              </span>
+            </>
+          ) : (
+            <>
+              Step Inside the{' '}
+              <span className="font-calligraphy block pt-1 text-5xl font-normal text-[#F7D060] sm:text-6xl">
+                New Year Wonderland
+              </span>
+            </>
+          )}
+        </h1>
+
+        <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-[#CBD5E8] sm:text-base">
+          Explore four enchanted midnight stops: a 3D Crystal Ball Drop, glowing sky
+          lanterns, champagne lounge companions, and your keepsake New Year card.
+        </p>
+
+        <div className="mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row">
           <button
             type="button"
             onClick={onEnterWithMusic}
-            className="press-scale inline-flex min-h-12 w-full items-center justify-center gap-2.5 rounded-xl bg-[#F7D060] px-6 py-3 text-base font-semibold text-[#070B19] hover:bg-[#ffe082] sm:w-auto"
+            className="press-scale inline-flex min-h-12 w-full items-center justify-center gap-2.5 rounded-xl bg-[#F7D060] px-6 py-3 text-sm font-semibold text-[#070B19] shadow-lg hover:bg-[#ffe082] sm:w-auto sm:text-base"
           >
             <SparklerGlyph className="h-5 w-5" />
             <span>Light Up the New Year &amp; Start Music</span>
@@ -99,10 +88,15 @@ export function EntranceCurtain({
           <button
             type="button"
             onClick={onEnterQuietly}
-            className="press-scale inline-flex min-h-12 w-full items-center justify-center rounded-xl border border-[#CBD5E8]/30 bg-transparent px-5 py-3 text-sm font-medium text-[#CBD5E8] hover:border-[#F7D060]/60 hover:text-[#FAF6EE] sm:w-auto"
+            className="press-scale inline-flex min-h-12 w-full items-center justify-center rounded-xl border border-[#CBD5E8]/30 bg-[#070B19]/60 px-5 py-3 text-sm font-medium text-[#CBD5E8] hover:border-[#F7D060]/60 hover:text-[#FAF6EE] sm:w-auto"
           >
             Enter Quietly
           </button>
+        </div>
+
+        <div className="mt-5 flex items-center justify-center gap-2 text-xs text-[#CBD5E8]/80">
+          <WaxSealGlyph className="h-4 w-4 text-[#F472B6]" />
+          <span>Click the top string lights anytime for musical chimes</span>
         </div>
       </div>
     </div>

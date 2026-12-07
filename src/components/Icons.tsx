@@ -1,4 +1,5 @@
 import type { SVGProps } from 'react'
+import type { WaxSealId } from '../utils/cardParams'
 
 type IconProps = SVGProps<SVGSVGElement>
 
@@ -20,6 +21,16 @@ export function WaxSealGlyph(props: IconProps) {
       <circle cx="12" cy="12" r="7" />
       <path d="M12 3.5c1.2 0 1.8.9 2.9 1.2 1.1.3 2-.1 2.8.8.8.8.4 1.7.8 2.8.3 1.1 1.2 1.7 1.2 2.9s-.9 1.8-1.2 2.9c-.3 1.1.1 2-.8 2.8-.8.8-1.7.4-2.8.8-1.1.3-1.7 1.2-2.9 1.2s-1.8-.9-2.9-1.2c-1.1-.3-2 .1-2.8-.8-.8-.8-.4-1.7-.8-2.8-.3-1.1-1.2-1.7-1.2-2.9s.9-1.8 1.2-2.9c.3-1.1-.1-2 .8-2.8.8-.8 1.7-.4 2.8-.8 1.1-.3 1.7-1.2 2.9-1.2z" />
       <path d="M12 9v6M9 12h6" />
+    </svg>
+  )
+}
+
+export function ClockGlyph(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props}>
+      <circle cx="12" cy="13" r="8" />
+      <path d="M12 9v4l2.5 1.5" />
+      <path d="M10 3h4" />
     </svg>
   )
 }
@@ -69,4 +80,24 @@ export function CloseCrossGlyph(props: IconProps) {
       <path d="M6 6l12 12M18 6L6 18" />
     </svg>
   )
+}
+
+export function SealIconById({
+  seal,
+  className,
+}: {
+  seal: WaxSealId
+  className?: string
+}) {
+  switch (seal) {
+    case 'champagne':
+      return <FluteToastGlyph className={className} />
+    case 'lantern':
+      return <LanternGlyph className={className} />
+    case 'clock':
+      return <ClockGlyph className={className} />
+    case 'starburst':
+    default:
+      return <WaxSealGlyph className={className} />
+  }
 }

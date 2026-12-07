@@ -45,8 +45,28 @@
   }
 }
 
+.font-gala {
+  font-family: "Cinzel Decorative", "Playfair Display", Georgia, serif;
+}
+
+.font-editorial {
+  font-family: "Playfair Display", Georgia, serif;
+}
+
 .font-display {
   font-family: "Cormorant Garamond", Georgia, serif;
+}
+
+.font-calligraphy {
+  font-family: "Great Vibes", cursive;
+}
+
+.font-hand {
+  font-family: "Caveat", cursive;
+}
+
+.font-cursive {
+  font-family: "Dancing Script", cursive;
 }
 
 .font-clock {
@@ -54,9 +74,29 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Interactive press response */
+.gala-backdrop {
+  background:
+    radial-gradient(circle at 18% 18%, rgba(244, 114, 182, 0.14) 0%, transparent 42%),
+    radial-gradient(circle at 82% 20%, rgba(247, 208, 96, 0.13) 0%, transparent 44%),
+    radial-gradient(circle at 50% 95%, rgba(255, 159, 69, 0.16) 0%, transparent 52%),
+    linear-gradient(155deg, #100c24 0%, #070B19 48%, #0a1428 100%);
+}
+
+.stamp-frame {
+  padding: 5px;
+  background-color: #FAF6EE;
+  box-shadow: 0 6px 18px rgba(7, 11, 25, 0.45);
+  border-radius: 6px;
+  outline: 2px dashed rgba(7, 11, 25, 0.45);
+  outline-offset: -3px;
+}
+
 .press-scale {
-  transition: transform 160ms var(--ease-out), background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+  transition:
+    transform 160ms var(--ease-out),
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease;
 }
 
 .press-scale:active:not(:disabled) {
@@ -72,7 +112,6 @@
   }
 }
 
-/* Modal entrance from scale(0.95) rather than scale(0) */
 @keyframes modalReveal {
   from {
     opacity: 0;
@@ -88,7 +127,36 @@
   animation: modalReveal 240ms var(--ease-out) forwards;
 }
 
-/* Subtle lantern ambient shimmer (respects reduced motion) */
+@keyframes stageEnter {
+  from {
+    opacity: 0;
+    transform: scale(0.985) translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.stage-enter {
+  animation: stageEnter 280ms var(--ease-out) forwards;
+}
+
+@keyframes gentleSway {
+  0%,
+  100% {
+    transform: rotate(-2.2deg);
+  }
+  50% {
+    transform: rotate(2.2deg);
+  }
+}
+
+.ornament-sway {
+  transform-origin: top center;
+  animation: gentleSway 5.5s ease-in-out infinite;
+}
+
 @keyframes gentleGlow {
   0%,
   100% {
@@ -104,8 +172,8 @@
 }
 
 .motion-paused .lantern-shimmer,
-.motion-paused .animate-ping,
-.motion-paused .animate-pulse {
+.motion-paused .ornament-sway,
+.motion-paused .stage-enter {
   animation: none !important;
 }
 
@@ -114,7 +182,9 @@
     scroll-behavior: auto;
   }
   .lantern-shimmer,
-  .modal-reveal {
+  .ornament-sway,
+  .modal-reveal,
+  .stage-enter {
     animation: none !important;
   }
   .hover-lift:hover {

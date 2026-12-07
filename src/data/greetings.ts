@@ -1,4 +1,4 @@
-import type { CardMood } from '../utils/cardParams'
+import type { CardFontId, CardMood, WaxSealId } from '../utils/cardParams'
 
 export interface CelebrationMascot {
   id: string
@@ -26,9 +26,33 @@ export interface CardMoodMeta {
   label: string
   subtitle: string
   accentHex: string
-  cardGradient: string
+  cardBgClass: string
   borderClass: string
-  sealColor: string
+  textColorClass: string
+  mutedColorClass: string
+  dividerClass: string
+  sealBgClass: string
+  isLightPaper?: boolean
+}
+
+export interface CardFontMeta {
+  id: CardFontId
+  label: string
+  className: string
+  sampleText: string
+}
+
+export interface WaxSealMeta {
+  id: WaxSealId
+  label: string
+}
+
+export interface LoungeScene {
+  id: string
+  title: string
+  subtitle: string
+  imagePath: string
+  alt: string
 }
 
 export const CELEBRATION_MASCOTS: readonly CelebrationMascot[] = [
@@ -83,7 +107,7 @@ export const SKY_ENVELOPE_WISHES: readonly SkyEnvelopeWish[] = [
     mediaPath: 'media/sparkler-loop.gif',
     mediaAlt: 'Golden multi-burst celebratory fireworks sparkling against a midnight sky',
     mediaCaption: 'Golden sky bursts for peaceful beginnings',
-    offsetClass: 'md:translate-y-0',
+    offsetClass: 'sm:translate-y-0',
   },
   {
     id: 'lantern-courage',
@@ -94,7 +118,7 @@ export const SKY_ENVELOPE_WISHES: readonly SkyEnvelopeWish[] = [
     mediaPath: 'media/fireworks-loop.gif',
     mediaAlt: 'Colorful celebratory fireworks bursting across a dark night sky',
     mediaCaption: 'Sky blooms celebrating bold new chapters',
-    offsetClass: 'md:translate-y-8',
+    offsetClass: 'sm:translate-y-4',
   },
   {
     id: 'lantern-kinship',
@@ -102,10 +126,10 @@ export const SKY_ENVELOPE_WISHES: readonly SkyEnvelopeWish[] = [
     title: 'Long Tables & Familiar Voices',
     wish: 'May your home stay full of shared stories, spontaneous dinners, and friends who feel like shelter.',
     quote: 'We will open the book. Its pages are blank. We are going to put words on them ourselves. (Edith Lovejoy Pierce)',
-    mediaPath: 'media/sparkler-loop.gif',
-    mediaAlt: 'Animated golden fireworks blooming against midnight darkness',
-    mediaCaption: 'Warmth shared among friends',
-    offsetClass: 'md:-translate-y-4',
+    mediaPath: 'media/ny-sky-lanterns.jpg',
+    mediaAlt: 'Hundreds of warm paper sky lanterns rising together into a twilight festival sky',
+    mediaCaption: 'Shared lanterns rising into the night',
+    offsetClass: 'sm:-translate-y-2',
   },
   {
     id: 'lantern-wonder',
@@ -116,7 +140,7 @@ export const SKY_ENVELOPE_WISHES: readonly SkyEnvelopeWish[] = [
     mediaPath: 'media/fireworks-loop.gif',
     mediaAlt: 'Animated festive fireworks lighting up the midnight horizon',
     mediaCaption: 'Midnight sky celebration',
-    offsetClass: 'md:translate-y-6',
+    offsetClass: 'sm:translate-y-3',
   },
   {
     id: 'lantern-health',
@@ -127,7 +151,7 @@ export const SKY_ENVELOPE_WISHES: readonly SkyEnvelopeWish[] = [
     mediaPath: 'media/sparkler-loop.gif',
     mediaAlt: 'Looping celebratory fireworks cascading across the night sky',
     mediaCaption: 'Steady light into the new year',
-    offsetClass: 'md:-translate-y-2',
+    offsetClass: 'sm:-translate-y-1',
   },
   {
     id: 'lantern-gratitude',
@@ -135,41 +159,127 @@ export const SKY_ENVELOPE_WISHES: readonly SkyEnvelopeWish[] = [
     title: 'Grace for What Comes Next',
     wish: 'Thank you for every kindness shown along the way. May the new year return that generosity to you tenfold.',
     quote: 'Approach the new year with resolve to find the opportunities hidden in each new day. (Michael Josephson)',
-    mediaPath: 'media/fireworks-loop.gif',
-    mediaAlt: 'Celebratory fireworks display',
+    mediaPath: 'media/ny-skyline-fireworks.jpg',
+    mediaAlt: 'New Year fireworks illuminating the night skyline and river reflections',
     mediaCaption: 'A salute to kindness and gratitude',
-    offsetClass: 'md:translate-y-5',
+    offsetClass: 'sm:translate-y-2',
+  },
+]
+
+export const LOUNGE_SCENES: readonly LoungeScene[] = [
+  {
+    id: 'midnight-burst',
+    title: 'Midnight Burst',
+    subtitle: 'Vivid rooftop fireworks cascading across the harbor',
+    imagePath: 'media/fireworks-loop.gif',
+    alt: 'Colorful animated New Year fireworks bursting across the dark night sky',
+  },
+  {
+    id: 'golden-shower',
+    title: 'Golden Shower',
+    subtitle: 'Radiant golden chrysanthemum bursts above the city',
+    imagePath: 'media/sparkler-loop.gif',
+    alt: 'Golden animated New Year fireworks illuminating the midnight sky',
+  },
+  {
+    id: 'paris-eve',
+    title: 'Paris Midnight',
+    subtitle: 'New Year champagne toast along the glowing Eiffel Tower skyline',
+    imagePath: 'media/ny-paris-toast.jpg',
+    alt: 'Champagne glass and sparkling Eiffel Tower on New Years Eve by the Seine',
   },
 ]
 
 export const CARD_MOODS: readonly CardMoodMeta[] = [
   {
     id: 'midnight-gold',
-    label: 'Midnight Gold Fireworks',
-    subtitle: 'Deep indigo stationery with champagne foil border',
+    label: 'Midnight Gold',
+    subtitle: 'Deep indigo stationery with champagne foil trim',
     accentHex: '#F7D060',
-    cardGradient: 'from-[#0F162E] via-[#0B1124] to-[#070B19]',
-    borderClass: 'border-[#F7D060]/45',
-    sealColor: '#F7D060',
+    cardBgClass: 'bg-gradient-to-br from-[#121936] via-[#0C1228] to-[#070B19]',
+    borderClass: 'border-[#F7D060]/55',
+    textColorClass: 'text-[#FAF6EE]',
+    mutedColorClass: 'text-[#CBD5E8]',
+    dividerClass: 'border-[#F7D060]/25',
+    sealBgClass: 'bg-[#070B19]/80 border-[#F7D060]/45',
   },
   {
-    id: 'sky-lanterns',
-    label: 'Cozy Sky Lanterns',
-    subtitle: 'Warm amber candlelight glow over twilight velvet',
+    id: 'lantern-amber',
+    label: 'Lantern Amber',
+    subtitle: 'Warm twilight plum with ember candlelight border',
     accentHex: '#FF9F45',
-    cardGradient: 'from-[#1C1423] via-[#121327] to-[#080B18]',
-    borderClass: 'border-[#FF9F45]/50',
-    sealColor: '#FF9F45',
+    cardBgClass: 'bg-gradient-to-br from-[#231526] via-[#131227] to-[#080B18]',
+    borderClass: 'border-[#FF9F45]/55',
+    textColorClass: 'text-[#FAF6EE]',
+    mutedColorClass: 'text-[#E8D7C8]',
+    dividerClass: 'border-[#FF9F45]/25',
+    sealBgClass: 'bg-[#120B17]/80 border-[#FF9F45]/45',
   },
   {
-    id: 'champagne-sparkle',
-    label: 'Champagne Sparkle',
-    subtitle: 'Celebratory rose gold shimmer and pearl highlights',
+    id: 'rose-champagne',
+    label: 'Rose Champagne',
+    subtitle: 'Velvet plum night with celebratory rose gold foil',
     accentHex: '#F472B6',
-    cardGradient: 'from-[#1D132A] via-[#10152B] to-[#070B19]',
-    borderClass: 'border-[#F472B6]/45',
-    sealColor: '#F472B6',
+    cardBgClass: 'bg-gradient-to-br from-[#22122A] via-[#12142B] to-[#070B19]',
+    borderClass: 'border-[#F472B6]/55',
+    textColorClass: 'text-[#FAF6EE]',
+    mutedColorClass: 'text-[#EAD6EA]',
+    dividerClass: 'border-[#F472B6]/25',
+    sealBgClass: 'bg-[#120A1B]/80 border-[#F472B6]/45',
   },
+  {
+    id: 'moonlight-ivory',
+    label: 'Moonlight Ivory',
+    subtitle: 'Warm cotton parchment with deep midnight ink',
+    accentHex: '#9C6214',
+    cardBgClass: 'bg-gradient-to-br from-[#FAF4E8] via-[#F4EAD4] to-[#EDE0C4]',
+    borderClass: 'border-[#B7791F]/65',
+    textColorClass: 'text-[#131A2E]',
+    mutedColorClass: 'text-[#3E4A61]',
+    dividerClass: 'border-[#B7791F]/30',
+    sealBgClass: 'bg-[#FAF6EE] border-[#B7791F]/55',
+    isLightPaper: true,
+  },
+]
+
+export const CARD_FONTS: readonly CardFontMeta[] = [
+  {
+    id: 'great-vibes',
+    label: 'Great Vibes',
+    className: 'font-calligraphy',
+    sampleText: 'Calligraphic Script',
+  },
+  {
+    id: 'dancing-script',
+    label: 'Dancing Script',
+    className: 'font-cursive',
+    sampleText: 'Warm Cursive',
+  },
+  {
+    id: 'caveat',
+    label: 'Caveat',
+    className: 'font-hand',
+    sampleText: 'Handwritten Note',
+  },
+  {
+    id: 'cormorant',
+    label: 'Cormorant',
+    className: 'font-display',
+    sampleText: 'Editorial Serif',
+  },
+  {
+    id: 'playfair',
+    label: 'Playfair',
+    className: 'font-editorial',
+    sampleText: 'Classic Press',
+  },
+]
+
+export const WAX_SEALS: readonly WaxSealMeta[] = [
+  { id: 'starburst', label: 'Starburst Crest' },
+  { id: 'champagne', label: 'Champagne Flutes' },
+  { id: 'lantern', label: 'Sky Lantern' },
+  { id: 'clock', label: 'Midnight Chime' },
 ]
 
 export const QUICK_WISH_TEMPLATES: readonly { label: string; text: string }[] = [
@@ -184,5 +294,9 @@ export const QUICK_WISH_TEMPLATES: readonly { label: string; text: string }[] = 
   {
     label: 'Cozy Lantern Wish',
     text: 'Sending a sky lantern full of gratitude your way. May every dream you carry into this year glow brightly.',
+  },
+  {
+    label: 'Family Blessing',
+    text: 'May our family gather often around warm tables, share endless laughter, and walk into the new year hand in hand.',
   },
 ]

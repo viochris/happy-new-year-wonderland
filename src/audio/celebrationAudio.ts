@@ -1,6 +1,6 @@
 import { assetUrl } from '../utils/assetUrl'
 
-export type MusicTrackId = 'music-box' | 'classic-auld'
+export type MusicTrackId = 'music-box' | 'midnight-waltz' | 'classic-auld'
 
 export interface AudioStateSnapshot {
   isPlaying: boolean
@@ -14,64 +14,104 @@ interface NoteEvent {
   beats: number
 }
 
-// Traditional melody of Auld Lang Syne (F major, warm music box register)
 const AULD_LANG_SYNE_MELODY: readonly NoteEvent[] = [
-  { freq: 261.63, beats: 1 }, // C4
-  { freq: 349.23, beats: 1.5 }, // F4
-  { freq: 349.23, beats: 0.5 }, // F4
-  { freq: 349.23, beats: 1 }, // F4
-  { freq: 440.0, beats: 1 }, // A4
-  { freq: 392.0, beats: 1.5 }, // G4
-  { freq: 349.23, beats: 0.5 }, // F4
-  { freq: 392.0, beats: 1 }, // G4
-  { freq: 440.0, beats: 1 }, // A4
-  { freq: 349.23, beats: 1.5 }, // F4
-  { freq: 349.23, beats: 0.5 }, // F4
-  { freq: 440.0, beats: 1 }, // A4
-  { freq: 523.25, beats: 1 }, // C5
-  { freq: 587.33, beats: 3 }, // D5
-  { freq: 587.33, beats: 1 }, // D5
-  { freq: 523.25, beats: 1.5 }, // C5
-  { freq: 440.0, beats: 0.5 }, // A4
-  { freq: 440.0, beats: 1 }, // A4
-  { freq: 349.23, beats: 1 }, // F4
-  { freq: 392.0, beats: 1.5 }, // G4
-  { freq: 349.23, beats: 0.5 }, // F4
-  { freq: 392.0, beats: 1 }, // G4
-  { freq: 440.0, beats: 1 }, // A4
-  { freq: 349.23, beats: 1.5 }, // F4
-  { freq: 293.66, beats: 0.5 }, // D4
-  { freq: 293.66, beats: 1 }, // D4
-  { freq: 261.63, beats: 1 }, // C4
-  { freq: 349.23, beats: 3 }, // F4
-  { freq: 587.33, beats: 1 }, // D5 (Chorus)
-  { freq: 523.25, beats: 1.5 }, // C5
-  { freq: 440.0, beats: 0.5 }, // A4
-  { freq: 440.0, beats: 1 }, // A4
-  { freq: 349.23, beats: 1 }, // F4
-  { freq: 392.0, beats: 1.5 }, // G4
-  { freq: 349.23, beats: 0.5 }, // F4
-  { freq: 392.0, beats: 1 }, // G4
-  { freq: 587.33, beats: 1 }, // D5
-  { freq: 523.25, beats: 1.5 }, // C5
-  { freq: 440.0, beats: 0.5 }, // A4
-  { freq: 440.0, beats: 1 }, // A4
-  { freq: 523.25, beats: 1 }, // C5
-  { freq: 587.33, beats: 3 }, // D5
-  { freq: 698.46, beats: 1 }, // F5
-  { freq: 523.25, beats: 1.5 }, // C5
-  { freq: 440.0, beats: 0.5 }, // A4
-  { freq: 440.0, beats: 1 }, // A4
-  { freq: 349.23, beats: 1 }, // F4
-  { freq: 392.0, beats: 1.5 }, // G4
-  { freq: 349.23, beats: 0.5 }, // F4
-  { freq: 392.0, beats: 1 }, // G4
-  { freq: 440.0, beats: 1 }, // A4
-  { freq: 349.23, beats: 1.5 }, // F4
-  { freq: 293.66, beats: 0.5 }, // D4
-  { freq: 293.66, beats: 1 }, // D4
-  { freq: 261.63, beats: 1 }, // C4
-  { freq: 349.23, beats: 3 }, // F4
+  { freq: 261.63, beats: 1 },
+  { freq: 349.23, beats: 1.5 },
+  { freq: 349.23, beats: 0.5 },
+  { freq: 349.23, beats: 1 },
+  { freq: 440.0, beats: 1 },
+  { freq: 392.0, beats: 1.5 },
+  { freq: 349.23, beats: 0.5 },
+  { freq: 392.0, beats: 1 },
+  { freq: 440.0, beats: 1 },
+  { freq: 349.23, beats: 1.5 },
+  { freq: 349.23, beats: 0.5 },
+  { freq: 440.0, beats: 1 },
+  { freq: 523.25, beats: 1 },
+  { freq: 587.33, beats: 3 },
+  { freq: 587.33, beats: 1 },
+  { freq: 523.25, beats: 1.5 },
+  { freq: 440.0, beats: 0.5 },
+  { freq: 440.0, beats: 1 },
+  { freq: 349.23, beats: 1 },
+  { freq: 392.0, beats: 1.5 },
+  { freq: 349.23, beats: 0.5 },
+  { freq: 392.0, beats: 1 },
+  { freq: 440.0, beats: 1 },
+  { freq: 349.23, beats: 1.5 },
+  { freq: 293.66, beats: 0.5 },
+  { freq: 293.66, beats: 1 },
+  { freq: 261.63, beats: 1 },
+  { freq: 349.23, beats: 3 },
+  { freq: 587.33, beats: 1 },
+  { freq: 523.25, beats: 1.5 },
+  { freq: 440.0, beats: 0.5 },
+  { freq: 440.0, beats: 1 },
+  { freq: 349.23, beats: 1 },
+  { freq: 392.0, beats: 1.5 },
+  { freq: 349.23, beats: 0.5 },
+  { freq: 392.0, beats: 1 },
+  { freq: 587.33, beats: 1 },
+  { freq: 523.25, beats: 1.5 },
+  { freq: 440.0, beats: 0.5 },
+  { freq: 440.0, beats: 1 },
+  { freq: 523.25, beats: 1 },
+  { freq: 587.33, beats: 3 },
+  { freq: 698.46, beats: 1 },
+  { freq: 523.25, beats: 1.5 },
+  { freq: 440.0, beats: 0.5 },
+  { freq: 440.0, beats: 1 },
+  { freq: 349.23, beats: 1 },
+  { freq: 392.0, beats: 1.5 },
+  { freq: 349.23, beats: 0.5 },
+  { freq: 392.0, beats: 1 },
+  { freq: 440.0, beats: 1 },
+  { freq: 349.23, beats: 1.5 },
+  { freq: 293.66, beats: 0.5 },
+  { freq: 293.66, beats: 1 },
+  { freq: 261.63, beats: 1 },
+  { freq: 349.23, beats: 3 },
+]
+
+// Original gentle 3/4 Midnight Starlight Waltz melody
+const MIDNIGHT_WALTZ_MELODY: readonly NoteEvent[] = [
+  { freq: 392.0, beats: 1 },
+  { freq: 493.88, beats: 1 },
+  { freq: 587.33, beats: 1 },
+  { freq: 783.99, beats: 2 },
+  { freq: 659.25, beats: 1 },
+  { freq: 587.33, beats: 2 },
+  { freq: 493.88, beats: 1 },
+  { freq: 440.0, beats: 3 },
+  { freq: 349.23, beats: 1 },
+  { freq: 440.0, beats: 1 },
+  { freq: 523.25, beats: 1 },
+  { freq: 659.25, beats: 2 },
+  { freq: 587.33, beats: 1 },
+  { freq: 523.25, beats: 2 },
+  { freq: 440.0, beats: 1 },
+  { freq: 392.0, beats: 3 },
+  { freq: 523.25, beats: 1 },
+  { freq: 659.25, beats: 1 },
+  { freq: 783.99, beats: 1 },
+  { freq: 880.0, beats: 2 },
+  { freq: 783.99, beats: 1 },
+  { freq: 659.25, beats: 1.5 },
+  { freq: 587.33, beats: 0.5 },
+  { freq: 523.25, beats: 1 },
+  { freq: 587.33, beats: 3 },
+  { freq: 493.88, beats: 1 },
+  { freq: 587.33, beats: 1 },
+  { freq: 659.25, beats: 1 },
+  { freq: 587.33, beats: 2 },
+  { freq: 493.88, beats: 1 },
+  { freq: 392.0, beats: 3 },
+]
+
+// Pentatonic bell notes for the 12 interactive bistro string lights
+const BISTRO_CHIME_SCALE = [
+  523.25, 587.33, 659.25, 783.99, 880.0, 1046.5,
+  1174.66, 1318.51, 1046.5, 880.0, 783.99, 659.25,
 ]
 
 class CelebrationAudioEngine {
@@ -128,7 +168,7 @@ class CelebrationAudioEngine {
       this.masterGain.connect(this.ctx.destination)
 
       this.musicGain = this.ctx.createGain()
-      this.musicGain.gain.value = 0.42
+      this.musicGain.gain.value = 0.4
       this.musicGain.connect(this.masterGain)
 
       this.sfxGain = this.ctx.createGain()
@@ -155,11 +195,12 @@ class CelebrationAudioEngine {
     this.emit()
 
     if (this.track === 'classic-auld') {
-      this.stopMusicBoxLoop()
+      this.stopSynthLoop()
       const started = await this.startOggTrack()
       if (!started && ctx) {
         this.track = 'music-box'
-        this.startMusicBoxLoop(ctx)
+        this.noteIndex = 0
+        this.startSynthLoop(ctx, AULD_LANG_SYNE_MELODY, 0.56)
         this.emit()
       }
       return
@@ -167,13 +208,19 @@ class CelebrationAudioEngine {
 
     this.pauseOggTrack()
     if (ctx) {
-      this.startMusicBoxLoop(ctx)
+      this.noteIndex = 0
+      const melody =
+        this.track === 'midnight-waltz'
+          ? MIDNIGHT_WALTZ_MELODY
+          : AULD_LANG_SYNE_MELODY
+      const tempo = this.track === 'midnight-waltz' ? 0.48 : 0.56
+      this.startSynthLoop(ctx, melody, tempo)
     }
   }
 
   public pauseMusic(): void {
     this.isPlaying = false
-    this.stopMusicBoxLoop()
+    this.stopSynthLoop()
     this.pauseOggTrack()
     this.emit()
   }
@@ -192,6 +239,17 @@ class CelebrationAudioEngine {
     if (this.isPlaying) {
       await this.startMusic()
     }
+  }
+
+  public cycleTrack(): void {
+    const order: readonly MusicTrackId[] = [
+      'music-box',
+      'midnight-waltz',
+      'classic-auld',
+    ]
+    const idx = order.indexOf(this.track)
+    const next = order[(idx + 1) % order.length] ?? 'music-box'
+    void this.switchTrack(next)
   }
 
   public toggleSfx(): void {
@@ -238,15 +296,19 @@ class CelebrationAudioEngine {
     }
   }
 
-  private startMusicBoxLoop(ctx: AudioContext): void {
-    this.stopMusicBoxLoop()
+  private startSynthLoop(
+    ctx: AudioContext,
+    melody: readonly NoteEvent[],
+    tempoSecPerBeat: number,
+  ): void {
+    this.stopSynthLoop()
     this.nextNoteTime = ctx.currentTime + 0.08
-    const tempoSecPerBeat = 0.56 // ~107 BPM gentle waltz feel
+    const activeTrack = this.track
 
     const tick = () => {
-      if (!this.isPlaying || this.track !== 'music-box' || !this.ctx) return
+      if (!this.isPlaying || this.track !== activeTrack || !this.ctx) return
       while (this.nextNoteTime < this.ctx.currentTime + 0.25) {
-        const note = AULD_LANG_SYNE_MELODY[this.noteIndex]
+        const note = melody[this.noteIndex]
         if (note) {
           this.scheduleMusicBoxNote(
             note.freq,
@@ -255,7 +317,7 @@ class CelebrationAudioEngine {
           )
           this.nextNoteTime += note.beats * tempoSecPerBeat
         }
-        this.noteIndex = (this.noteIndex + 1) % AULD_LANG_SYNE_MELODY.length
+        this.noteIndex = (this.noteIndex + 1) % melody.length
       }
       this.schedulerTimer = window.setTimeout(tick, 90)
     }
@@ -263,16 +325,19 @@ class CelebrationAudioEngine {
     tick()
   }
 
-  private stopMusicBoxLoop(): void {
+  private stopSynthLoop(): void {
     if (this.schedulerTimer !== null) {
       window.clearTimeout(this.schedulerTimer)
       this.schedulerTimer = null
     }
   }
 
-  private scheduleMusicBoxNote(freq: number, startTime: number, duration: number): void {
+  private scheduleMusicBoxNote(
+    freq: number,
+    startTime: number,
+    duration: number,
+  ): void {
     if (!this.ctx || !this.musicGain) return
-    // Music box bell fundamental + gentle octave shimmer
     const osc = this.ctx.createOscillator()
     const overtone = this.ctx.createOscillator()
     const pad = this.ctx.createOscillator()
@@ -290,7 +355,10 @@ class CelebrationAudioEngine {
 
     env.gain.setValueAtTime(0.0001, startTime)
     env.gain.linearRampToValueAtTime(0.24, startTime + 0.015)
-    env.gain.exponentialRampToValueAtTime(0.001, startTime + Math.max(0.45, duration * 1.4))
+    env.gain.exponentialRampToValueAtTime(
+      0.001,
+      startTime + Math.max(0.45, duration * 1.4),
+    )
 
     padEnv.gain.setValueAtTime(0.0001, startTime)
     padEnv.gain.linearRampToValueAtTime(0.06, startTime + 0.08)
@@ -321,6 +389,63 @@ class CelebrationAudioEngine {
     return this.sfxEnabled && !this.isMuted
   }
 
+  public playLightChime(index: number): void {
+    if (!this.canPlaySfx()) return
+    const ctx = this.ensureContext()
+    if (!ctx || !this.sfxGain) return
+
+    const now = ctx.currentTime
+    const freq = BISTRO_CHIME_SCALE[index % BISTRO_CHIME_SCALE.length] ?? 659.25
+    const osc = ctx.createOscillator()
+    const shimmer = ctx.createOscillator()
+    const gain = ctx.createGain()
+
+    osc.type = 'sine'
+    osc.frequency.setValueAtTime(freq, now)
+    shimmer.type = 'triangle'
+    shimmer.frequency.setValueAtTime(freq * 2, now)
+
+    const shimmerGain = ctx.createGain()
+    shimmerGain.gain.value = 0.14
+
+    gain.gain.setValueAtTime(0.001, now)
+    gain.gain.linearRampToValueAtTime(0.18, now + 0.012)
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.55)
+
+    osc.connect(gain)
+    shimmer.connect(shimmerGain)
+    shimmerGain.connect(gain)
+    gain.connect(this.sfxGain)
+
+    osc.start(now)
+    shimmer.start(now)
+    osc.stop(now + 0.58)
+    shimmer.stop(now + 0.58)
+  }
+
+  public playCrystalDrop(): void {
+    if (!this.canPlaySfx()) return
+    const ctx = this.ensureContext()
+    if (!ctx || !this.sfxGain) return
+
+    const now = ctx.currentTime
+    const cascade = [1046.5, 987.77, 880.0, 783.99, 659.25, 523.25]
+    cascade.forEach((freq, i) => {
+      const t = now + i * 0.08
+      const osc = ctx.createOscillator()
+      const gain = ctx.createGain()
+      osc.type = 'triangle'
+      osc.frequency.setValueAtTime(freq, t)
+      gain.gain.setValueAtTime(0.001, t)
+      gain.gain.linearRampToValueAtTime(0.17, t + 0.02)
+      gain.gain.exponentialRampToValueAtTime(0.001, t + 0.65)
+      osc.connect(gain)
+      gain.connect(this.sfxGain!)
+      osc.start(t)
+      osc.stop(t + 0.68)
+    })
+  }
+
   public playFireworkLaunch(): void {
     if (!this.canPlaySfx()) return
     const ctx = this.ensureContext()
@@ -347,8 +472,6 @@ class CelebrationAudioEngine {
     if (!ctx || !this.sfxGain) return
 
     const now = ctx.currentTime
-
-    // Low warm thump
     const thump = ctx.createOscillator()
     const thumpGain = ctx.createGain()
     thump.type = 'triangle'
@@ -361,7 +484,6 @@ class CelebrationAudioEngine {
     thump.start(now)
     thump.stop(now + 0.3)
 
-    // Crisp sparkle crackle noise burst
     const bufferSize = Math.floor(ctx.sampleRate * 0.38)
     const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate)
     const data = buffer.getChannelData(0)
@@ -392,8 +514,6 @@ class CelebrationAudioEngine {
     if (!ctx || !this.sfxGain) return
 
     const now = ctx.currentTime
-
-    // Champagne cork pop
     const pop = ctx.createOscillator()
     const popGain = ctx.createGain()
     pop.type = 'sine'
@@ -406,7 +526,6 @@ class CelebrationAudioEngine {
     pop.start(now)
     pop.stop(now + 0.12)
 
-    // Effervescent fizz
     const fizzLen = Math.floor(ctx.sampleRate * 0.65)
     const fizzBuf = ctx.createBuffer(1, fizzLen, ctx.sampleRate)
     const fizzData = fizzBuf.getChannelData(0)
@@ -426,7 +545,6 @@ class CelebrationAudioEngine {
     fizzGain.connect(this.sfxGain)
     fizzSrc.start(now + 0.08)
 
-    // Joyful midnight chime fanfare (C5 - E5 - G5 - C6)
     const chimes = [523.25, 659.25, 783.99, 1046.5]
     chimes.forEach((freq, idx) => {
       const start = now + 0.14 + idx * 0.11
