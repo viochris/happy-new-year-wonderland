@@ -10,11 +10,13 @@ import { FluteToastGlyph, SparklerGlyph } from './Icons'
 interface StageLoungeProps {
   motionPaused: boolean
   onMascotCelebration: (clientX?: number, clientY?: number) => void
+  onTriggerSalvo: () => void
 }
 
 export function StageLounge({
   motionPaused,
   onMascotCelebration,
+  onTriggerSalvo,
 }: StageLoungeProps) {
   const sectionRef = useRef<HTMLElement | null>(null)
   const [sceneIdx, setSceneIdx] = useState(0)
@@ -83,7 +85,7 @@ export function StageLounge({
       {/* Balanced 2-Column Parlour */}
       <div className="mt-6 grid grid-cols-1 items-stretch gap-5 lg:grid-cols-12">
         {/* Left: Midnight Fireworks Cinema Frame */}
-        <div className="relative flex flex-col justify-between rounded-2xl border border-[#F7D060]/35 bg-[#0F162E]/90 p-5 shadow-2xl lg:col-span-6">
+        <div className="relative flex flex-col justify-between rounded-2xl border border-[#F7D060]/35 bg-[#0B1024]/82 p-5 shadow-2xl backdrop-blur-md lg:col-span-6">
           <CardFiligree />
 
           <div>
@@ -130,19 +132,19 @@ export function StageLounge({
 
           <button
             type="button"
-            onClick={(e) => {
+            onClick={() => {
               celebrationAudio.playFireworkBurst()
-              onMascotCelebration(e.clientX, e.clientY)
+              onTriggerSalvo()
             }}
-            className="press-scale mt-4 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-[#FF9F45]/55 bg-[#FF9F45]/15 px-4 text-sm font-semibold text-[#FF9F45] hover:bg-[#FF9F45] hover:text-[#070B19]"
+            className="press-scale mt-4 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-[#FF9F45]/60 bg-[#FF9F45]/18 px-4 text-sm font-semibold text-[#FF9F45] hover:bg-[#FF9F45] hover:text-[#070B19]"
           >
             <SparklerGlyph className="h-4 w-4" />
-            <span>Tap Sky for Sparks &amp; Fireworks</span>
+            <span>Burst Fireworks &amp; Confetti</span>
           </button>
         </div>
 
         {/* Right: Celebration Companions Brass Shelf */}
-        <div className="relative flex flex-col justify-between rounded-2xl border border-[#F7D060]/35 bg-[#0F162E]/90 p-5 shadow-2xl lg:col-span-6">
+        <div className="relative flex flex-col justify-between rounded-2xl border border-[#F7D060]/35 bg-[#0B1024]/82 p-5 shadow-2xl backdrop-blur-md lg:col-span-6">
           <CardFiligree />
 
           <div>

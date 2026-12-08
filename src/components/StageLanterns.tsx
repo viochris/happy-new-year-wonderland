@@ -151,7 +151,7 @@ export function StageLanterns({
       {/* 2-Column Terrace Diorama */}
       <div className="mt-6 grid grid-cols-1 items-start gap-5 lg:grid-cols-12">
         {/* Left: Real Yi Peng Sky Lantern Sanctuary + 6 Interactive Paper Lanterns */}
-        <div className="relative overflow-hidden rounded-2xl border border-[#FF9F45]/40 bg-[#0F162E] p-5 shadow-2xl lg:col-span-7">
+        <div className="relative overflow-hidden rounded-2xl border border-[#FF9F45]/40 bg-[#0B1024]/82 p-5 shadow-2xl backdrop-blur-md lg:col-span-7">
           <CardFiligree />
 
           {/* Framed Real Festival Banner */}
@@ -207,7 +207,7 @@ export function StageLanterns({
         </div>
 
         {/* Right: Send Your Own Sky Lantern + Persisted Sky Wall */}
-        <div className="relative flex flex-col justify-between rounded-2xl border border-[#F7D060]/35 bg-[#0F162E]/92 p-5 shadow-2xl sm:p-6 lg:col-span-5">
+        <div className="relative flex flex-col justify-between rounded-2xl border border-[#F7D060]/35 bg-[#0B1024]/82 p-5 shadow-2xl backdrop-blur-md sm:p-6 lg:col-span-5">
           <CardFiligree />
 
           <div>

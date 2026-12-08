@@ -16,7 +16,8 @@ interface StageObservatoryProps {
   motionPaused: boolean
   sharedGreeting: GreetingCardData
   onToggleMidnightPreview: () => void
-  onLaunchSkyBurst: () => void
+  onLaunchSkyBurst: (x?: number, y?: number) => void
+  onLaunchSalvo: () => void
   onGoToCard: () => void
 }
 
@@ -27,6 +28,7 @@ export function StageObservatory({
   sharedGreeting,
   onToggleMidnightPreview,
   onLaunchSkyBurst,
+  onLaunchSalvo,
   onGoToCard,
 }: StageObservatoryProps) {
   const [now, setNow] = useState<Date>(() => new Date())
@@ -78,7 +80,7 @@ export function StageObservatory({
       {/* Balanced 2-Column Theater Diorama */}
       <div className="mt-6 grid grid-cols-1 items-stretch gap-5 lg:grid-cols-12">
         {/* Left: Interactive 3D Midnight Crystal Ball Drop */}
-        <div className="relative flex flex-col justify-between rounded-2xl border border-[#F7D060]/35 bg-[#0F162E]/88 p-5 shadow-2xl backdrop-blur-md lg:col-span-5">
+        <div className="relative flex flex-col justify-between rounded-2xl border border-[#F7D060]/35 bg-[#0B1024]/82 p-5 shadow-2xl backdrop-blur-md lg:col-span-5">
           <CardFiligree />
 
           <div className="flex items-center justify-between gap-2">
@@ -117,7 +119,7 @@ export function StageObservatory({
         </div>
 
         {/* Right: Live Countdown Clock & Panoramic Fireworks Window */}
-        <div className="relative flex flex-col justify-between gap-5 rounded-2xl border border-[#F7D060]/35 bg-[#0F162E]/88 p-5 shadow-2xl sm:p-6 lg:col-span-7">
+        <div className="relative flex flex-col justify-between gap-5 rounded-2xl border border-[#F7D060]/35 bg-[#0B1024]/82 p-5 shadow-2xl backdrop-blur-md sm:p-6 lg:col-span-7">
           <CardFiligree />
 
           {/* Countdown Box */}
@@ -193,10 +195,10 @@ export function StageObservatory({
               </figcaption>
               <button
                 type="button"
-                onClick={onLaunchSkyBurst}
-                className="press-scale min-h-11 rounded-lg border border-[#FF9F45]/55 bg-[#FF9F45]/15 px-3.5 text-xs font-semibold text-[#FF9F45] hover:bg-[#FF9F45] hover:text-[#070B19]"
+                onClick={onLaunchSalvo}
+                className="press-scale min-h-11 rounded-lg border border-[#FF9F45]/60 bg-[#FF9F45]/18 px-4 text-xs font-semibold text-[#FF9F45] hover:bg-[#FF9F45] hover:text-[#070B19]"
               >
-                Launch a Sky Burst
+                Launch Sky Salvo
               </button>
             </div>
           </figure>

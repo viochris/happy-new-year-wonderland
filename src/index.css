@@ -167,13 +167,75 @@
   }
 }
 
+@keyframes slowSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.ferris-spin {
+  transform-origin: center;
+  animation: slowSpin 42s linear infinite;
+}
+
+@keyframes sweepBeamLeft {
+  0%,
+  100% {
+    transform: rotate(-16deg);
+  }
+  50% {
+    transform: rotate(12deg);
+  }
+}
+
+@keyframes sweepBeamRight {
+  0%,
+  100% {
+    transform: rotate(16deg);
+  }
+  50% {
+    transform: rotate(-12deg);
+  }
+}
+
+.spotlight-left {
+  transform-origin: bottom center;
+  animation: sweepBeamLeft 9s ease-in-out infinite;
+}
+
+.spotlight-right {
+  transform-origin: bottom center;
+  animation: sweepBeamRight 11s ease-in-out infinite;
+}
+
+@keyframes windowTwinkle {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 0.95;
+  }
+}
+
+.window-twinkle {
+  animation: windowTwinkle 4.2s ease-in-out infinite;
+}
+
 .lantern-shimmer {
   animation: gentleGlow 4.5s ease-in-out infinite;
 }
 
 .motion-paused .lantern-shimmer,
 .motion-paused .ornament-sway,
-.motion-paused .stage-enter {
+.motion-paused .stage-enter,
+.motion-paused .ferris-spin,
+.motion-paused .spotlight-left,
+.motion-paused .spotlight-right,
+.motion-paused .window-twinkle {
   animation: none !important;
 }
 
@@ -184,7 +246,11 @@
   .lantern-shimmer,
   .ornament-sway,
   .modal-reveal,
-  .stage-enter {
+  .stage-enter,
+  .ferris-spin,
+  .spotlight-left,
+  .spotlight-right,
+  .window-twinkle {
     animation: none !important;
   }
   .hover-lift:hover {

@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import {
   celebrationAudio,
+  TRACK_LABELS,
   type AudioStateSnapshot,
 } from './audio/celebrationAudio'
 import {
@@ -27,6 +28,7 @@ function prefersReducedMotionInitial(): boolean {
 
 export function App() {
   const fireworksRef = useRef<FireworksCanvasHandle | null>(null)
+  const toastTimerRef = useRef<number | null>(null)
 
   const target = useMemo(() => getUpcomingNewYearTarget(), [])
   const [sharedGreeting, setSharedGreeting] = useState<GreetingCardData>(() =>
@@ -37,8 +39,8 @@ export function App() {
   const [activeStage, setActiveStage] = useState<StageId>('observatory')
   const [isEditModalOpen, setIsEditModalOpen] = useState(false)
   const [isMidnightPreview, setIsMidnightPreview] = useState(target.isNewYearDay)
-  const [festiveSky, setFestiveSky] = useState(true)
   const [motionPaused, setMotionPaused] = useState(prefersReducedMotionInitial)
+  const [statusToast, setStatusToast] = useState<string | null>(null)
   const [audioState, setAudioState] = useState<AudioStateSnapshot>(() =>
     celebrationAudio.getSnapshot(),
   )
@@ -47,11 +49,21 @@ export function App() {
     return celebrationAudio.subscribe(setAudioState)
   }, [])
 
+  const showNotice = (message: string) => {
+    setStatusToast(message)
+    if (toastTimerRef.current !== null) {
+      window.clearTimeout(toastTimerRef.current)
+    }
+    toastTimerRef.current = window.setTimeout(() => {
+      setStatusToast(null)
+    }, 2800)
+  }
+
   const handleEnterWithMusic = () => {
     setHasEntered(true)
     celebrationAudio.unlockAndStartMusic()
     window.setTimeout(() => {
-      fireworksRef.current?.launchBurst()
+      fireworksRef.current?.launchSalvo()
     }, 180)
   }
 
@@ -64,6 +76,9 @@ export function App() {
       const next = !prev
       if (next) {
         fireworksRef.current?.triggerMidnightBarrage()
+        showNotice(`Midnight Ball Drop active for ${target.year}!`)
+      } else {
+        showNotice('Returned to live January 1 countdown.')
       }
       return next
     })
@@ -94,13 +109,12 @@ export function App() {
         ref={fireworksRef}
         motionPaused={motionPaused}
         isMidnightMode={isMidnightPreview}
-        festiveSky={festiveSky}
       />
 
       <GalaDecorations
         onBulbChime={(idx) => {
           const x = ((idx + 0.5) / 12) * window.innerWidth
-          fireworksRef.current?.launchBurst(x, window.innerHeight * 0.22)
+          fireworksRef.current?.launchBurst(x, window.innerHeight * 0.2)
         }}
       />
 
@@ -113,6 +127,17 @@ export function App() {
         />
       )}
 
+      {/* Live Action Status Toast */}
+      {statusToast && (
+        <div
+          role="status"
+          aria-live="polite"
+          className="pointer-events-none fixed left-1/2 top-16 z-40 -translate-x-1/2 rounded-xl border border-[#F7D060]/60 bg-[#070B19]/92 px-4 py-2 text-xs font-semibold text-[#F7D060] shadow-xl backdrop-blur-md"
+        >
+          {statusToast}
+        </div>
+      )}
+
       <div>
         <GalaTopBar
           activeStage={activeStage}
@@ -122,13 +147,21 @@ export function App() {
           }}
           onOpenEditCard={() => setIsEditModalOpen(true)}
           audioState={audioState}
-          festiveSky={festiveSky}
-          motionPaused={motionPaused}
-          onToggleMusic={() => celebrationAudio.toggleMusic()}
-          onCycleTrack={() => celebrationAudio.cycleTrack()}
-          onToggleFestiveSky={() => setFestiveSky((prev) => !prev)}
-          onToggleMute={() => celebrationAudio.toggleMute()}
-          onToggleMotion={() => setMotionPaused((prev) => !prev)}
+          onToggleMusic={() => {
+            celebrationAudio.toggleMusic()
+            showNotice(
+              audioState.isPlaying
+                ? 'Music paused.'
+                : `Now Playing: ${TRACK_LABELS[audioState.track]}`,
+            )
+          }}
+          onNextSong={() => {
+            const nextTrack = celebrationAudio.cycleTrackAndPlay()
+            showNotice(`Now Playing: ${TRACK_LABELS[nextTrack]}`)
+          }}
+          onTriggerFireworks={() => {
+            fireworksRef.current?.launchSalvo()
+          }}
         />
 
         <main className="relative z-10">
@@ -139,7 +172,8 @@ export function App() {
               motionPaused={motionPaused}
               sharedGreeting={sharedGreeting}
               onToggleMidnightPreview={handleToggleMidnightPreview}
-              onLaunchSkyBurst={() => fireworksRef.current?.launchBurst()}
+              onLaunchSkyBurst={(x, y) => fireworksRef.current?.launchBurst(x, y)}
+              onLaunchSalvo={() => fireworksRef.current?.launchSalvo()}
               onGoToCard={() => setActiveStage('keepsake')}
             />
           )}
@@ -155,6 +189,7 @@ export function App() {
             <StageLounge
               motionPaused={motionPaused}
               onMascotCelebration={(x, y) => fireworksRef.current?.launchBurst(x, y)}
+              onTriggerSalvo={() => fireworksRef.current?.launchSalvo()}
             />
           )}
 
@@ -165,24 +200,40 @@ export function App() {
               card={sharedGreeting}
               onChangeCard={setSharedGreeting}
               onOpenEditModal={() => setIsEditModalOpen(true)}
-              onPreviewCelebration={() => {
-                setIsMidnightPreview(true)
-                fireworksRef.current?.triggerMidnightBarrage()
-              }}
+              onNotify={showNotice}
+              onSparkBurst={(x, y) => fireworksRef.current?.launchBurst(x, y)}
             />
           )}
         </main>
       </div>
 
       <footer className="relative z-10 mx-auto w-full max-w-[1040px] px-4 pb-8 pt-2 sm:px-6">
-        <div className="flex flex-col items-center justify-between gap-2 rounded-2xl border border-[#FAF6EE]/10 bg-[#070B19]/75 px-5 py-3.5 text-center sm:flex-row sm:text-left">
+        <div className="flex flex-col items-center justify-between gap-3 rounded-2xl border border-[#FAF6EE]/12 bg-[#070B19]/78 px-5 py-3.5 text-center backdrop-blur-md sm:flex-row sm:text-left">
           <p className="text-xs text-[#CBD5E8]">
-            Happy New Year {target.year} · Midnight Gala Observatory · Music: Auld Lang
-            Syne &amp; Midnight Starlight Waltz
+            Happy New Year {target.year} · Midnight Gala Observatory ·{' '}
+            {TRACK_LABELS[audioState.track]}
           </p>
-          <p className="font-hand text-base text-[#F7D060]">
-            Click sky or top string lights for extra sparkle
-          </p>
+          <div className="flex flex-wrap items-center justify-center gap-3">
+            <button
+              type="button"
+              onClick={() => {
+                celebrationAudio.toggleMute()
+                showNotice(audioState.isMuted ? 'Audio unmuted.' : 'Audio muted.')
+              }}
+              aria-pressed={audioState.isMuted}
+              className="press-scale min-h-10 rounded-lg border border-[#FAF6EE]/15 px-3 text-xs font-medium text-[#CBD5E8] hover:border-[#F7D060] hover:text-[#FAF6EE]"
+            >
+              {audioState.isMuted ? 'Unmute Audio' : 'Mute Audio'}
+            </button>
+            <button
+              type="button"
+              onClick={() => setMotionPaused((prev) => !prev)}
+              aria-pressed={motionPaused}
+              className="press-scale min-h-10 rounded-lg border border-[#FAF6EE]/15 px-3 text-xs font-medium text-[#CBD5E8] hover:border-[#F7D060] hover:text-[#FAF6EE]"
+            >
+              {motionPaused ? 'Resume Sky Motion' : 'Pause Sky Motion'}
+            </button>
+          </div>
         </div>
       </footer>
 
@@ -196,6 +247,7 @@ export function App() {
             hasCustomParams: true,
           }))
           celebrationAudio.playEnvelopeOpen()
+          showNotice(`Card updated for ${updated.to}!`)
         }}
         onClose={() => setIsEditModalOpen(false)}
       />

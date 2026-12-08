@@ -3,10 +3,15 @@ import { SoundNoteGlyph, SparklerGlyph } from './Icons'
 
 export type StageId = 'observatory' | 'lanterns' | 'lounge' | 'keepsake'
 
-export const STAGES: readonly { id: StageId; num: number; label: string; shortLabel: string }[] = [
+export const STAGES: readonly {
+  id: StageId
+  num: number
+  label: string
+  shortLabel: string
+}[] = [
   { id: 'observatory', num: 1, label: 'Observatory', shortLabel: 'Observatory' },
-  { id: 'lanterns', num: 2, label: 'Lantern Terrace', shortLabel: 'Lanterns' },
-  { id: 'lounge', num: 3, label: 'Champagne Lounge', shortLabel: 'Lounge' },
+  { id: 'lanterns', num: 2, label: 'Lanterns', shortLabel: 'Lanterns' },
+  { id: 'lounge', num: 3, label: 'Lounge', shortLabel: 'Lounge' },
   { id: 'keepsake', num: 4, label: 'Keepsake Card', shortLabel: 'Card' },
 ]
 
@@ -15,13 +20,9 @@ interface GalaTopBarProps {
   onSelectStage: (stage: StageId) => void
   onOpenEditCard: () => void
   audioState: AudioStateSnapshot
-  festiveSky: boolean
-  motionPaused: boolean
   onToggleMusic: () => void
-  onCycleTrack: () => void
-  onToggleFestiveSky: () => void
-  onToggleMute: () => void
-  onToggleMotion: () => void
+  onNextSong: () => void
+  onTriggerFireworks: () => void
 }
 
 export function GalaTopBar({
@@ -29,28 +30,17 @@ export function GalaTopBar({
   onSelectStage,
   onOpenEditCard,
   audioState,
-  festiveSky,
-  motionPaused,
   onToggleMusic,
-  onCycleTrack,
-  onToggleFestiveSky,
-  onToggleMute,
-  onToggleMotion,
+  onNextSong,
+  onTriggerFireworks,
 }: GalaTopBarProps) {
-  const trackShort =
-    audioState.track === 'music-box'
-      ? 'Box'
-      : audioState.track === 'midnight-waltz'
-        ? 'Waltz'
-        : 'Classic'
-
   return (
-    <header className="relative z-30 mx-auto w-full max-w-[1060px] px-4 pt-12 sm:px-6 sm:pt-14">
-      <div className="flex flex-col items-center justify-between gap-2.5 xl:flex-row">
+    <header className="relative z-20 mx-auto w-full max-w-[1140px] px-4 pt-12 sm:px-6 sm:pt-14">
+      <div className="flex flex-col items-center justify-between gap-2.5 lg:flex-row">
         {/* 4-Stage Theater Rail */}
         <nav
           aria-label="New Year theater stages"
-          className="w-full rounded-2xl border border-[#F7D060]/30 bg-[#0F162E]/88 p-1.5 backdrop-blur-md xl:w-auto"
+          className="w-full rounded-2xl border border-[#F7D060]/35 bg-[#0B1024]/82 p-1.5 backdrop-blur-md lg:w-auto"
         >
           <div
             role="tablist"
@@ -66,7 +56,7 @@ export function GalaTopBar({
                   role="tab"
                   aria-selected={selected}
                   onClick={() => onSelectStage(stage.id)}
-                  className={`press-scale inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xl px-2.5 text-xs font-semibold transition-colors sm:justify-start sm:px-3 ${
+                  className={`press-scale inline-flex min-h-11 items-center justify-center gap-1.5 whitespace-nowrap rounded-xl px-3 text-xs font-semibold transition-colors sm:justify-start ${
                     selected
                       ? 'bg-[#F7D060] text-[#070B19]'
                       : 'text-[#CBD5E8] hover:bg-[#FAF6EE]/10 hover:text-[#FAF6EE]'
@@ -89,12 +79,12 @@ export function GalaTopBar({
           </div>
         </nav>
 
-        {/* Compact Utility Controls */}
-        <div className="flex flex-wrap items-center justify-center gap-1.5 rounded-2xl border border-[#FAF6EE]/15 bg-[#0F162E]/85 p-1.5">
+        {/* Streamlined 4 High-Impact Utility Controls */}
+        <div className="flex flex-wrap items-center justify-center gap-1.5 rounded-2xl border border-[#FAF6EE]/18 bg-[#0B1024]/82 p-1.5 backdrop-blur-md lg:flex-nowrap">
           <button
             type="button"
             onClick={onOpenEditCard}
-            className="press-scale min-h-11 rounded-xl border border-[#F7D060]/40 bg-[#070B19]/75 px-3 text-xs font-semibold text-[#F7D060] hover:bg-[#F7D060] hover:text-[#070B19]"
+            className="press-scale min-h-11 whitespace-nowrap rounded-xl border border-[#F7D060]/45 bg-[#070B19]/80 px-3 text-xs font-semibold text-[#F7D060] hover:bg-[#F7D060] hover:text-[#070B19]"
           >
             Edit Card
           </button>
@@ -103,57 +93,31 @@ export function GalaTopBar({
             type="button"
             onClick={onToggleMusic}
             aria-pressed={audioState.isPlaying}
-            className={`press-scale inline-flex min-h-11 items-center gap-1.5 rounded-xl px-3 text-xs font-semibold ${
+            className={`press-scale inline-flex min-h-11 items-center gap-1.5 whitespace-nowrap rounded-xl px-3 text-xs font-semibold ${
               audioState.isPlaying
                 ? 'bg-[#FF9F45] text-[#070B19]'
-                : 'border border-[#FAF6EE]/18 bg-[#070B19]/60 text-[#FAF6EE] hover:border-[#F7D060]/60'
+                : 'border border-[#FAF6EE]/20 bg-[#070B19]/70 text-[#FAF6EE] hover:border-[#F7D060]'
             }`}
           >
-            <SoundNoteGlyph className="h-3.5 w-3.5" />
-            <span>{audioState.isPlaying ? 'Playing' : 'Play'}</span>
+            <SoundNoteGlyph className="h-3.5 w-3.5 shrink-0" />
+            <span>{audioState.isPlaying ? 'Pause Music' : 'Play Music'}</span>
           </button>
 
           <button
             type="button"
-            onClick={onCycleTrack}
-            aria-label={`Switch music track, active track is ${trackShort}`}
-            className="press-scale min-h-11 rounded-xl border border-[#FAF6EE]/18 bg-[#070B19]/60 px-2.5 text-xs font-medium text-[#FAF6EE] hover:border-[#F7D060]/60"
+            onClick={onNextSong}
+            className="press-scale min-h-11 whitespace-nowrap rounded-xl border border-[#FAF6EE]/20 bg-[#070B19]/70 px-3 text-xs font-semibold text-[#FAF6EE] hover:border-[#F7D060] hover:text-[#F7D060]"
           >
-            {trackShort}
+            Next Song
           </button>
 
           <button
             type="button"
-            onClick={onToggleFestiveSky}
-            aria-pressed={festiveSky}
-            aria-label={festiveSky ? 'Switch sky fireworks to calm pace' : 'Boost sky fireworks'}
-            className={`press-scale inline-flex min-h-11 items-center gap-1 rounded-xl border px-2.5 text-xs font-medium ${
-              festiveSky
-                ? 'border-[#F472B6]/60 bg-[#F472B6]/20 text-[#FAF6EE]'
-                : 'border-[#FAF6EE]/18 bg-[#070B19]/60 text-[#CBD5E8]'
-            }`}
+            onClick={onTriggerFireworks}
+            className="press-scale inline-flex min-h-11 items-center gap-1.5 whitespace-nowrap rounded-xl bg-[#F472B6] px-3 text-xs font-semibold text-[#070B19] hover:bg-[#f9a8d4]"
           >
-            <SparklerGlyph className="h-3.5 w-3.5 text-[#F7D060]" />
-            <span>{festiveSky ? 'Festive' : 'Calm'}</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={onToggleMotion}
-            aria-pressed={motionPaused}
-            aria-label={motionPaused ? 'Resume animations' : 'Pause animations'}
-            className="press-scale min-h-11 rounded-xl border border-[#FAF6EE]/18 bg-[#070B19]/60 px-2.5 text-xs font-medium text-[#CBD5E8] hover:border-[#F7D060]/60 hover:text-[#FAF6EE]"
-          >
-            {motionPaused ? 'Resume' : 'Pause FX'}
-          </button>
-
-          <button
-            type="button"
-            onClick={onToggleMute}
-            aria-pressed={audioState.isMuted}
-            className="press-scale min-h-11 rounded-xl border border-[#FAF6EE]/18 bg-[#070B19]/60 px-2.5 text-xs font-medium text-[#CBD5E8] hover:border-[#F7D060]/60 hover:text-[#FAF6EE]"
-          >
-            {audioState.isMuted ? 'Unmute' : 'Mute'}
+            <SparklerGlyph className="h-3.5 w-3.5 shrink-0" />
+            <span>Fireworks!</span>
           </button>
         </div>
       </div>

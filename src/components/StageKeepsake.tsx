@@ -26,7 +26,8 @@ interface StageKeepsakeProps {
   card: GreetingCardData
   onChangeCard: (next: GreetingCardData) => void
   onOpenEditModal: () => void
-  onPreviewCelebration: () => void
+  onNotify: (msg: string) => void
+  onSparkBurst: (x?: number, y?: number) => void
 }
 
 export function StageKeepsake({
@@ -35,7 +36,8 @@ export function StageKeepsake({
   card,
   onChangeCard,
   onOpenEditModal,
-  onPreviewCelebration,
+  onNotify,
+  onSparkBurst,
 }: StageKeepsakeProps) {
   const cardStageRef = useRef<HTMLDivElement | null>(null)
   const rotateXTo = useRef<((val: number) => void) | null>(null)
@@ -43,6 +45,7 @@ export function StageKeepsake({
 
   const [isEnvelopeOpen, setIsEnvelopeOpen] = useState(true)
   const [copyStatus, setCopyStatus] = useState<'idle' | 'copied' | 'fallback'>('idle')
+  const [downloadStatus, setDownloadStatus] = useState<'idle' | 'done'>('idle')
   const [shareUrlPreview, setShareUrlPreview] = useState('')
   const [isReadingAloud, setIsReadingAloud] = useState(false)
   const [quoteIdx, setQuoteIdx] = useState(0)
@@ -106,10 +109,12 @@ export function StageKeepsake({
     onChangeCard({ ...card, seal, hasCustomParams: true })
   }
 
-  const cycleSeal = () => {
+  const cycleSeal = (e?: React.MouseEvent<HTMLButtonElement>) => {
     const idx = WAX_SEALS.findIndex((s) => s.id === card.seal)
     const next = WAX_SEALS[(idx + 1) % WAX_SEALS.length] ?? WAX_SEALS[0]!
     updateSeal(next.id)
+    if (e) onSparkBurst(e.clientX, e.clientY)
+    onNotify(`Wax seal switched to ${next.label}`)
   }
 
   const cycleWishTemplate = () => {
@@ -137,6 +142,7 @@ export function StageKeepsake({
     try {
       await navigator.clipboard.writeText(url)
       setCopyStatus('copied')
+      onNotify('Shareable greeting link copied to clipboard!')
       window.setTimeout(() => setCopyStatus('idle'), 3500)
     } catch {
       setCopyStatus('fallback')
@@ -159,10 +165,16 @@ export function StageKeepsake({
     link.download = `happy-new-year-${upcomingYear}-${card.to.toLowerCase().replace(/[^a-z0-9]+/g, '-') || 'card'}.png`
     link.click()
     celebrationAudio.playEnvelopeOpen()
+    setDownloadStatus('done')
+    onNotify('Downloaded your New Year keepsake card as PNG!')
+    window.setTimeout(() => setDownloadStatus('idle'), 3000)
   }
 
   const handleReadAloud = () => {
-    if (typeof window === 'undefined' || !('speechSynthesis' in window)) return
+    if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
+      onNotify('Read Aloud voice is unavailable in this browser.')
+      return
+    }
     const synth = window.speechSynthesis
     if (isReadingAloud) {
       synth.cancel()
@@ -210,7 +222,7 @@ export function StageKeepsake({
 
       <div className="mt-6 grid grid-cols-1 items-start gap-5 lg:grid-cols-12">
         {/* Left: Stationery, Typography & Seal Studio */}
-        <div className="relative space-y-4 rounded-2xl border border-[#F7D060]/35 bg-[#0F162E]/92 p-5 shadow-2xl lg:col-span-5">
+        <div className="relative space-y-4 rounded-2xl border border-[#F7D060]/35 bg-[#0B1024]/82 p-5 shadow-2xl backdrop-blur-md lg:col-span-5">
           <CardFiligree />
 
           <div className="flex flex-wrap items-center justify-between gap-2">
@@ -340,7 +352,7 @@ export function StageKeepsake({
                 onClick={handleDownloadPng}
                 className="press-scale min-h-11 rounded-xl border border-[#F7D060]/45 bg-[#070B19] px-4 text-xs font-semibold text-[#FAF6EE] hover:border-[#F7D060] hover:text-[#F7D060]"
               >
-                Download PNG Card
+                {downloadStatus === 'done' ? 'PNG Downloaded!' : 'Download PNG Card'}
               </button>
             </div>
 
@@ -461,7 +473,7 @@ export function StageKeepsake({
                   {/* Interactive Cyclable Wax Seal */}
                   <button
                     type="button"
-                    onClick={cycleSeal}
+                    onClick={(e) => cycleSeal(e)}
                     aria-label="Cycle wax seal emblem"
                     title="Tap to change wax seal emblem"
                     className={`press-scale flex h-14 w-14 items-center justify-center rounded-full border-2 shadow-lg ${activeMood.sealBgClass}`}
@@ -475,7 +487,7 @@ export function StageKeepsake({
               <div className="flex min-h-64 flex-col items-center justify-center py-8 text-center">
                 <button
                   type="button"
-                  onClick={cycleSeal}
+                  onClick={(e) => cycleSeal(e)}
                   aria-label="Cycle wax seal emblem"
                   className={`press-scale flex h-16 w-16 items-center justify-center rounded-full border-2 shadow-lg ${activeMood.sealBgClass}`}
                   style={{ color: activeMood.accentHex }}
@@ -503,16 +515,6 @@ export function StageKeepsake({
                 </button>
               </div>
             )}
-
-            <div className="mt-2 flex justify-end">
-              <button
-                type="button"
-                onClick={onPreviewCelebration}
-                className={`press-scale min-h-10 rounded-lg px-3 text-xs font-semibold underline-offset-4 hover:underline ${activeMood.mutedColorClass}`}
-              >
-                Toast &amp; Launch Celebration Fireworks
-              </button>
-            </div>
           </div>
         </div>
       </div>

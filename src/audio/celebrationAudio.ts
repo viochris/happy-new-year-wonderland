@@ -2,6 +2,12 @@ import { assetUrl } from '../utils/assetUrl'
 
 export type MusicTrackId = 'music-box' | 'midnight-waltz' | 'classic-auld'
 
+export const TRACK_LABELS: Record<MusicTrackId, string> = {
+  'music-box': 'Auld Lang Syne (Music Box)',
+  'midnight-waltz': 'Midnight Starlight Waltz',
+  'classic-auld': 'Classic Auld Lang Syne',
+}
+
 export interface AudioStateSnapshot {
   isPlaying: boolean
   track: MusicTrackId
@@ -241,7 +247,7 @@ class CelebrationAudioEngine {
     }
   }
 
-  public cycleTrack(): void {
+  public cycleTrackAndPlay(): MusicTrackId {
     const order: readonly MusicTrackId[] = [
       'music-box',
       'midnight-waltz',
@@ -249,7 +255,12 @@ class CelebrationAudioEngine {
     ]
     const idx = order.indexOf(this.track)
     const next = order[(idx + 1) % order.length] ?? 'music-box'
-    void this.switchTrack(next)
+    this.isMuted = false
+    this.updateMasterVolume()
+    this.track = next
+    this.emit()
+    void this.startMusic()
+    return next
   }
 
   public toggleSfx(): void {
