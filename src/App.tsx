@@ -206,7 +206,7 @@ export function App() {
             {TRACK_LABELS[audioState.track]}
           </p>
           <p className="text-xs font-medium text-[#F7D060]/90">
-            Built by Silvio Christian, Joe with AI assistance
+            Built by Silvio Christian, Joe with vibe coding
           </p>
         </div>
       </footer>

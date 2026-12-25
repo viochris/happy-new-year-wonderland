@@ -330,9 +330,15 @@ export function StageKeepsake({
             <legend className="text-xs font-semibold uppercase tracking-wider text-[#CBD5E8]">
               2. Typography Style
             </legend>
-            <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-3">
-              {CARD_FONTS.map((f) => {
+            <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-6">
+              {CARD_FONTS.map((f, idx) => {
                 const selected = f.id === card.font
+                const spanClass =
+                  idx < 3
+                    ? 'sm:col-span-2'
+                    : idx === 4
+                      ? 'col-span-2 sm:col-span-3'
+                      : 'sm:col-span-3'
                 return (
                   <button
                     key={f.id}
@@ -340,7 +346,7 @@ export function StageKeepsake({
                     role="radio"
                     aria-checked={selected}
                     onClick={() => updateFont(f.id)}
-                    className={`press-scale min-h-11 rounded-xl border px-2.5 py-2 text-center ${
+                    className={`press-scale min-h-11 rounded-xl border px-2.5 py-2 text-center ${spanClass} ${
                       selected
                         ? 'border-[#F7D060] bg-[#F7D060] text-[#070B19]'
                         : 'border-[#FAF6EE]/15 bg-[#070B19]/60 text-[#FAF6EE] hover:border-[#F7D060]/45'

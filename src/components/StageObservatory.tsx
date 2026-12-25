@@ -98,6 +98,63 @@ export function StageObservatory({
         </h1>
       </div>
 
+      {/* Live Countdown Card directly below headline */}
+      <div className="relative mt-5 rounded-2xl border border-[#F7D060]/35 bg-[#0B1024]/85 p-5 shadow-2xl backdrop-blur-md">
+        <div className="flex flex-wrap items-center justify-center gap-3 text-center">
+          <p className="text-xs font-semibold uppercase tracking-widest text-[#FF9F45]">
+            {celebratingNow
+              ? `Midnight Celebrations Active · ${target.year}`
+              : `January 1, ${target.year} Countdown`}
+          </p>
+          {sharedGreeting.hasCustomParams && (
+            <button
+              type="button"
+              onClick={onGoToCard}
+              className="press-scale min-h-9 rounded-lg border border-[#F472B6]/45 bg-[#F472B6]/15 px-3 text-xs font-semibold text-[#FAF6EE] hover:bg-[#F472B6]/30"
+            >
+              Open Card from {sharedGreeting.from}
+            </button>
+          )}
+        </div>
+
+        {celebratingNow ? (
+          <div className="mt-4 rounded-xl border border-[#F7D060]/45 bg-[#070B19]/80 px-5 py-6 text-center">
+            <p className="font-gala text-2xl text-[#F7D060] sm:text-3xl">
+              HAPPY NEW YEAR {target.year}!
+            </p>
+            <p className="font-display mt-2 text-lg italic text-[#FAF6EE] sm:text-xl">
+              Cheers to bright horizons, joyful tables, and fresh beginnings.
+            </p>
+          </div>
+        ) : (
+          <div
+            role="timer"
+            aria-live="off"
+            aria-label={`Countdown to New Year ${target.year}`}
+            className="mt-4 grid grid-cols-4 gap-2 sm:gap-3"
+          >
+            {[
+              { label: 'Days', value: String(parts.days) },
+              { label: 'Hours', value: padTwo(parts.hours) },
+              { label: 'Mins', value: padTwo(parts.minutes) },
+              { label: 'Secs', value: padTwo(parts.seconds) },
+            ].map((unit) => (
+              <div
+                key={unit.label}
+                className="rounded-xl border border-[#FAF6EE]/12 bg-[#070B19]/80 px-2 py-3 text-center sm:px-3 sm:py-3.5"
+              >
+                <div className="font-clock text-2xl font-semibold text-[#FAF6EE] sm:text-4xl">
+                  {unit.value}
+                </div>
+                <div className="mt-1 text-[10px] font-semibold uppercase tracking-widest text-[#F7D060] sm:text-[11px]">
+                  {unit.label}
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+
       {/* Hero Real Fireworks Video Reel */}
       <div className="relative mt-5 overflow-hidden rounded-2xl border border-[#F7D060]/40 bg-[#0B1024]/88 p-3 shadow-2xl backdrop-blur-md sm:p-4">
         <CardFiligree />
@@ -203,63 +260,6 @@ export function StageObservatory({
             )
           })}
         </div>
-      </div>
-
-      {/* Live Countdown Card */}
-      <div className="relative mt-5 rounded-2xl border border-[#F7D060]/35 bg-[#0B1024]/85 p-5 shadow-2xl backdrop-blur-md">
-        <div className="flex flex-wrap items-center justify-center gap-3 text-center">
-          <p className="text-xs font-semibold uppercase tracking-widest text-[#FF9F45]">
-            {celebratingNow
-              ? `Midnight Celebrations Active · ${target.year}`
-              : `January 1, ${target.year} Countdown`}
-          </p>
-          {sharedGreeting.hasCustomParams && (
-            <button
-              type="button"
-              onClick={onGoToCard}
-              className="press-scale min-h-9 rounded-lg border border-[#F472B6]/45 bg-[#F472B6]/15 px-3 text-xs font-semibold text-[#FAF6EE] hover:bg-[#F472B6]/30"
-            >
-              Open Card from {sharedGreeting.from}
-            </button>
-          )}
-        </div>
-
-        {celebratingNow ? (
-          <div className="mt-4 rounded-xl border border-[#F7D060]/45 bg-[#070B19]/80 px-5 py-6 text-center">
-            <p className="font-gala text-2xl text-[#F7D060] sm:text-3xl">
-              HAPPY NEW YEAR {target.year}!
-            </p>
-            <p className="font-display mt-2 text-lg italic text-[#FAF6EE] sm:text-xl">
-              Cheers to bright horizons, joyful tables, and fresh beginnings.
-            </p>
-          </div>
-        ) : (
-          <div
-            role="timer"
-            aria-live="off"
-            aria-label={`Countdown to New Year ${target.year}`}
-            className="mt-4 grid grid-cols-4 gap-2 sm:gap-3"
-          >
-            {[
-              { label: 'Days', value: String(parts.days) },
-              { label: 'Hours', value: padTwo(parts.hours) },
-              { label: 'Mins', value: padTwo(parts.minutes) },
-              { label: 'Secs', value: padTwo(parts.seconds) },
-            ].map((unit) => (
-              <div
-                key={unit.label}
-                className="rounded-xl border border-[#FAF6EE]/12 bg-[#070B19]/80 px-2 py-3 text-center sm:px-3 sm:py-3.5"
-              >
-                <div className="font-clock text-2xl font-semibold text-[#FAF6EE] sm:text-4xl">
-                  {unit.value}
-                </div>
-                <div className="mt-1 text-[10px] font-semibold uppercase tracking-widest text-[#F7D060] sm:text-[11px]">
-                  {unit.label}
-                </div>
-              </div>
-            ))}
-          </div>
-        )}
       </div>
     </section>
   )
