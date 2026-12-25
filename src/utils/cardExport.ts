@@ -327,7 +327,7 @@ export async function renderCardToPngDataUrl(
   ctx.fillStyle = palette.accent
   const salutationSize = options.font === 'great-vibes' ? 74 : 58
   ctx.font = `600 ${salutationSize}px ${fontFamily}`
-  ctx.fillText(`Dear ${options.to || 'Friend'},`, padX, headerHeight + 82)
+  ctx.fillText(`Dear ${options.to || 'My Friend'},`, padX, headerHeight + 82)
 
   // Body paragraphs
   ctx.fillStyle = palette.text

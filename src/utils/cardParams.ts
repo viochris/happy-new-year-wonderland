@@ -51,7 +51,7 @@ const VALID_SEALS: readonly WaxSealId[] = [
 ]
 
 export const DEFAULT_CARD_DATA: GreetingCardData = {
-  to: 'Friend',
+  to: 'My Friend',
   from: 'Silvio Christian, Joe',
   msg: [
     'As the final seconds of this year drift gently toward midnight, I wanted to pause and send you a warm wish from the heart. Thank you for every conversation, every shared laugh, and every quiet moment of kindness that made this past year brighter and lighter to walk through.',
