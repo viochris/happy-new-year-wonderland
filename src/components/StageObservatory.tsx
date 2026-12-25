@@ -83,14 +83,14 @@ export function StageObservatory({
           {celebratingNow ? (
             <>
               Happy New Year{' '}
-              <span className="font-calligraphy text-4xl font-normal text-[#F7D060] sm:text-6xl">
+              <span className="font-calligraphy block whitespace-nowrap text-5xl font-normal text-[#F7D060] sm:text-6xl lg:inline">
                 {target.year}!
               </span>
             </>
           ) : (
             <>
               Waiting for the{' '}
-              <span className="font-calligraphy text-4xl font-normal text-[#F7D060] sm:text-6xl">
+              <span className="font-calligraphy block whitespace-nowrap text-5xl font-normal text-[#F7D060] sm:text-6xl lg:inline">
                 Golden Midnight
               </span>
             </>

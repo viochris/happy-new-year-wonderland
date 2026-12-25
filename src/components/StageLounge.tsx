@@ -76,7 +76,7 @@ export function StageLounge({
           className="font-editorial mt-1 text-4xl font-bold leading-tight text-[#FAF6EE] sm:text-5xl"
         >
           Midnight Cinema &amp;{' '}
-          <span className="font-calligraphy text-5xl font-normal text-[#F7D060] sm:text-6xl">
+          <span className="font-calligraphy block whitespace-nowrap text-5xl font-normal text-[#F7D060] sm:text-6xl lg:inline">
             Festive Toasts
           </span>
         </h1>
