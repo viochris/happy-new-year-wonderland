@@ -115,7 +115,7 @@ export const CELEBRATION_MASCOTS: readonly CelebrationMascot[] = [
     alt: 'Friendly antique brass pocket watch mascot with rosy cheeks pointing toward midnight',
     toasts: [
       'Every second left in tonight is a tiny bridge to something wonderful.',
-      'Do not rush the clock: savor the quiet moments right before midnight!',
+      'Do not rush the clock, savor the quiet moments right before midnight!',
       'May the hours ahead give you plenty of time for what you truly love.',
       'Twelve chimes are waiting just beyond the horizon. Happy New Year!',
     ],
