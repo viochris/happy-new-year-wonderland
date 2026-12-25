@@ -38,7 +38,7 @@ export function App() {
   const [hasEntered, setHasEntered] = useState(false)
   const [activeStage, setActiveStage] = useState<StageId>('observatory')
   const [isEditModalOpen, setIsEditModalOpen] = useState(false)
-  const [isMidnightPreview, setIsMidnightPreview] = useState(target.isNewYearDay)
+  const [isMidnightPreview] = useState(target.isNewYearDay)
   const [motionPaused, setMotionPaused] = useState(prefersReducedMotionInitial)
   const [statusToast, setStatusToast] = useState<string | null>(null)
   const [audioState, setAudioState] = useState<AudioStateSnapshot>(() =>
@@ -69,19 +69,6 @@ export function App() {
 
   const handleEnterQuietly = () => {
     setHasEntered(true)
-  }
-
-  const handleToggleMidnightPreview = () => {
-    setIsMidnightPreview((prev) => {
-      const next = !prev
-      if (next) {
-        fireworksRef.current?.triggerMidnightBarrage()
-        showNotice(`Midnight Ball Drop active for ${target.year}!`)
-      } else {
-        showNotice('Returned to live January 1 countdown.')
-      }
-      return next
-    })
   }
 
   const handleSkyClick = (e: React.MouseEvent<HTMLDivElement>) => {
@@ -171,8 +158,6 @@ export function App() {
               isMidnightMode={isMidnightPreview}
               motionPaused={motionPaused}
               sharedGreeting={sharedGreeting}
-              onToggleMidnightPreview={handleToggleMidnightPreview}
-              onLaunchSalvo={() => fireworksRef.current?.launchSalvo()}
               onGoToCard={() => setActiveStage('keepsake')}
             />
           )}
