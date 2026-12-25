@@ -166,6 +166,76 @@ export function GalaDecorations({ onBulbChime }: GalaDecorationsProps) {
         {/* Sweeping Golden & Rose Gala Spotlight Beams from City Horizon */}
         <div className="spotlight-left absolute bottom-28 left-[18%] h-[68vh] w-28 bg-gradient-to-t from-[#F7D060]/18 via-[#F7D060]/6 to-transparent blur-xl" />
         <div className="spotlight-right absolute bottom-28 right-[20%] h-[65vh] w-28 bg-gradient-to-t from-[#F472B6]/16 via-[#FF9F45]/6 to-transparent blur-xl" />
+
+        {/* Distant Twinkling 4-Point Sparkle Stars */}
+        {[
+          { left: '6%', top: '28%', size: 14, color: '#F7D060', delay: '0s' },
+          { left: '12%', top: '44%', size: 10, color: '#FAF6EE', delay: '1.1s' },
+          { left: '23%', top: '14%', size: 12, color: '#FF9F45', delay: '0.6s' },
+          { left: '38%', top: '10%', size: 9, color: '#F472B6', delay: '1.9s' },
+          { left: '64%', top: '11%', size: 11, color: '#F7D060', delay: '0.4s' },
+          { left: '78%', top: '16%', size: 13, color: '#FAF6EE', delay: '1.5s' },
+          { left: '88%', top: '34%', size: 12, color: '#F472B6', delay: '0.8s' },
+          { left: '94%', top: '48%', size: 10, color: '#FF9F45', delay: '2.1s' },
+          { left: '4%', top: '62%', size: 11, color: '#F472B6', delay: '1.3s' },
+          { left: '92%', top: '64%', size: 12, color: '#F7D060', delay: '2.4s' },
+        ].map((st) => (
+          <svg
+            key={`${st.left}-${st.top}`}
+            viewBox="0 0 24 24"
+            className="star-sparkle absolute"
+            style={{
+              left: st.left,
+              top: st.top,
+              width: `${st.size}px`,
+              height: `${st.size}px`,
+              color: st.color,
+              animationDelay: st.delay,
+            }}
+          >
+            <path
+              d="M12 1 L14.6 9.4 L23 12 L14.6 14.6 L12 23 L9.4 14.6 L1 12 L9.4 9.4 Z"
+              fill="currentColor"
+            />
+          </svg>
+        ))}
+
+        {/* Drifting Distant Paper Sky Lanterns in Side Skies */}
+        {[
+          { left: '8%', bottom: '28%', scale: 0.9, delay: '0s', dur: '17s' },
+          { left: '15%', bottom: '22%', scale: 0.65, delay: '5.5s', dur: '20s' },
+          { left: '84%', bottom: '24%', scale: 0.8, delay: '2.2s', dur: '19s' },
+          { left: '91%', bottom: '30%', scale: 0.62, delay: '8.5s', dur: '22s' },
+          { left: '26%', bottom: '20%', scale: 0.55, delay: '11s', dur: '24s' },
+          { left: '74%', bottom: '20%', scale: 0.58, delay: '13s', dur: '21s' },
+        ].map((ln) => (
+          <div
+            key={`${ln.left}-${ln.delay}`}
+            className="sky-lantern-drift absolute"
+            style={{
+              left: ln.left,
+              bottom: ln.bottom,
+              animationDelay: ln.delay,
+              animationDuration: ln.dur,
+            }}
+          >
+            <svg
+              viewBox="0 0 28 36"
+              style={{ width: `${22 * ln.scale}px`, height: `${28 * ln.scale}px` }}
+            >
+              <defs>
+                <radialGradient id={`miniLantern-${ln.left}`} cx="50%" cy="62%" r="55%">
+                  <stop offset="0%" stopColor="#FFF5D6" stopOpacity="0.95" />
+                  <stop offset="55%" stopColor="#FF9F45" stopOpacity="0.82" />
+                  <stop offset="100%" stopColor="#F472B6" stopOpacity="0.25" />
+                </radialGradient>
+              </defs>
+              <rect x="6" y="4" width="16" height="22" rx="7" fill={`url(#miniLantern-${ln.left})`} />
+              <line x1="9" y1="26" x2="19" y2="26" stroke="#F7D060" strokeWidth="1.5" />
+              <circle cx="14" cy="23" r="2.2" fill="#FFFBEB" />
+            </svg>
+          </div>
+        ))}
       </div>
 
       {/* Top Interactive Chimeable Bistro String Lights & Art-Deco Fan Arches */}
@@ -176,12 +246,23 @@ export function GalaDecorations({ onBulbChime }: GalaDecorationsProps) {
           aria-hidden="true"
           className="h-full w-full"
         >
-          <g stroke="#F7D060" strokeOpacity="0.4" strokeWidth="1.2" fill="none">
+          <g stroke="#F7D060" strokeOpacity="0.45" strokeWidth="1.2" fill="none">
             <path d="M0 0 L84 30 M0 0 L62 46 M0 0 L32 54" />
             <circle cx="0" cy="0" r="34" />
+            <circle cx="0" cy="0" r="50" strokeDasharray="3 4" strokeOpacity="0.32" />
             <path d="M1440 0 L1356 30 M1440 0 L1378 46 M1440 0 L1408 54" />
             <circle cx="1440" cy="0" r="34" />
+            <circle cx="1440" cy="0" r="50" strokeDasharray="3 4" strokeOpacity="0.32" />
           </g>
+          {/* Decorative Secondary Confetti Swag Arcs */}
+          <path
+            d="M0 24 Q240 48 480 18 T960 18 T1440 24"
+            fill="none"
+            stroke="#F472B6"
+            strokeOpacity="0.22"
+            strokeWidth="1.2"
+            strokeDasharray="4 6"
+          />
           <path
             d="M0 10 Q180 34 360 12 T720 12 T1080 12 T1440 10"
             fill="none"
@@ -240,6 +321,23 @@ export function GalaDecorations({ onBulbChime }: GalaDecorationsProps) {
           </svg>
         </div>
 
+        <div className="ornament-sway flex flex-col items-center" style={{ animationDelay: '0.6s' }}>
+          <div className="h-10 w-px bg-gradient-to-b from-[#F472B6]/45 to-[#F7D060]" />
+          {/* Tiny Golden Midnight Bell */}
+          <svg viewBox="0 0 48 56" className="h-12 w-10">
+            <path
+              d="M24 8c-7 0-12 6-12 14v8l-4 6h32l-4-6v-8c0-8-5-14-12-14z"
+              fill="#F7D060"
+              fillOpacity="0.88"
+              stroke="#FAF6EE"
+              strokeOpacity="0.5"
+              strokeWidth="1.2"
+            />
+            <circle cx="24" cy="40" r="3.5" fill="#FF9F45" />
+            <path d="M20 8a4 4 0 0 1 8 0" fill="none" stroke="#F472B6" strokeWidth="2" />
+          </svg>
+        </div>
+
         <div className="ornament-sway flex flex-col items-center" style={{ animationDelay: '1.2s' }}>
           <div className="h-12 w-px bg-gradient-to-b from-[#FF9F45]/50 to-[#FF9F45]" />
           <svg viewBox="0 0 64 84" className="h-22 w-16">
@@ -267,6 +365,21 @@ export function GalaDecorations({ onBulbChime }: GalaDecorationsProps) {
               fill="#F7D060"
             />
             <line x1="32" y1="56" x2="32" y2="72" stroke="#F7D060" strokeWidth="1.5" />
+          </svg>
+        </div>
+
+        <div className="ornament-sway flex flex-col items-center" style={{ animationDelay: '1.1s' }}>
+          <div className="h-10 w-px bg-gradient-to-b from-[#FF9F45]/45 to-[#F7D060]" />
+          {/* Hanging Faceted Gold Star */}
+          <svg viewBox="0 0 56 56" className="h-12 w-12">
+            <polygon
+              points="28,4 33,20 50,20 36,30 41,46 28,36 15,46 20,30 6,20 23,20"
+              fill="#F7D060"
+              fillOpacity="0.88"
+              stroke="#FAF6EE"
+              strokeOpacity="0.45"
+              strokeWidth="1.2"
+            />
           </svg>
         </div>
 
@@ -429,8 +542,17 @@ export function GalaDecorations({ onBulbChime }: GalaDecorationsProps) {
             )
           })}
 
-          {/* Waterfront Harbor Strip & Rippling Reflections */}
+          {/* Waterfront Harbor Strip, Rippling Reflections & Gliding Party Boat */}
           <rect x="0" y="290" width="1440" height="30" fill="#050814" />
+          <g className="harbor-boat">
+            <path d="M0 288 L56 288 L48 296 L8 296 Z" fill="#182348" stroke="#F7D060" strokeOpacity="0.45" strokeWidth="1" />
+            <rect x="14" y="281" width="28" height="7" rx="1.5" fill="#121A38" />
+            {[18, 25, 32, 38].map((wx, idx) => (
+              <circle key={wx} cx={wx} cy={284.5} r="1.6" fill={idx % 2 === 0 ? '#F7D060' : '#F472B6'} />
+            ))}
+            <line x1="28" y1="274" x2="28" y2="281" stroke="#F7D060" strokeWidth="1" />
+            <circle cx="28" cy="273" r="1.8" fill="#FF9F45" />
+          </g>
           {[56, 140, 210, 310, 440, 520, 620, 740, 860, 975, 1090, 1190, 1290, 1390].map(
             (rx, i) => (
               <rect
