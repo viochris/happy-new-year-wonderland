@@ -52,8 +52,11 @@ const VALID_SEALS: readonly WaxSealId[] = [
 
 export const DEFAULT_CARD_DATA: GreetingCardData = {
   to: 'Friend',
-  from: 'Someone thinking of you',
-  msg: 'As the final seconds of this year fade into midnight, I wanted to send you a heartfelt wish from afar. May the new year greet you with calm mornings, good health, warm gatherings around full tables, and quiet moments of joy. Thank you for every kindness and laugh we shared. Here is to brave dreams, gentle days, and brighter horizons waiting ahead of you.',
+  from: 'Silvio Christian, Joe',
+  msg: [
+    'As the final seconds of this year drift gently toward midnight, I wanted to pause and send you a warm wish from the heart. Thank you for every conversation, every shared laugh, and every quiet moment of kindness that made this past year brighter and lighter to walk through.',
+    'May the new year open softly for you with calm mornings, steady health, and homes filled with warmth and good company. I hope every dream you carry into the coming months finds room to grow, and that every new season brings you peace, courage, and countless reasons to smile.',
+  ].join('\n\n'),
   mood: 'midnight-gold',
   font: 'great-vibes',
   seal: 'starburst',
@@ -63,6 +66,17 @@ export const DEFAULT_CARD_DATA: GreetingCardData = {
 function sanitizeField(raw: string | null, maxLength: number): string {
   if (!raw) return ''
   return raw.replace(/[\r\n\t]+/g, ' ').trim().slice(0, maxLength)
+}
+
+function sanitizeMessage(raw: string | null, maxLength: number): string {
+  if (!raw) return ''
+  return raw
+    .replace(/\r\n/g, '\n')
+    .replace(/\r/g, '\n')
+    .replace(/\n{3,}/g, '\n\n')
+    .replace(/\t+/g, ' ')
+    .trim()
+    .slice(0, maxLength)
 }
 
 export function normalizeCardMood(value: string | null): CardMood | null {
@@ -85,7 +99,7 @@ export function parseGreetingParams(search: string): GreetingCardData {
   const params = new URLSearchParams(search)
   const to = sanitizeField(params.get('to'), 48)
   const from = sanitizeField(params.get('from'), 48)
-  const msg = sanitizeField(params.get('msg'), 600)
+  const msg = sanitizeMessage(params.get('msg'), 1200)
   const normalizedMood = normalizeCardMood(params.get('mood'))
   const rawFont = params.get('font')
   const rawSeal = params.get('seal')
@@ -127,7 +141,7 @@ export function buildShareUrl(
 
   const to = sanitizeField(data.to, 48)
   const from = sanitizeField(data.from, 48)
-  const msg = sanitizeField(data.msg, 600)
+  const msg = sanitizeMessage(data.msg, 1200)
 
   if (to) params.set('to', to)
   if (from) params.set('from', from)

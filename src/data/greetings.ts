@@ -327,18 +327,30 @@ export const WAX_SEALS: readonly WaxSealMeta[] = [
 export const QUICK_WISH_TEMPLATES: readonly { label: string; text: string }[] = [
   {
     label: 'Warm & Heartfelt',
-    text: 'As the new year arrives, I wish you calm mornings, steady health, and moments that make you smile without even trying. May every quiet effort you made this past year blossom into something wonderful, and may peace follow you through every single season ahead.',
+    text: [
+      'As the new year arrives, I wish you calm mornings, steady health, and small moments that make you smile without even trying. Thank you for the warmth, patience, and kindness you brought into the days behind us.',
+      'May every quiet effort you made this past year blossom into something wonderful in the months ahead. Wishing you bright skies, peaceful nights, and people who always make you feel right at home.',
+    ].join('\n\n'),
   },
   {
     label: 'Champagne Toast',
-    text: 'Raising a tall glass to everything you overcame, every memory that kept you warm, and every bright adventure waiting just past midnight. May this new year surprise you with bold opportunities, unforgettable laughter, and good company wherever you go!',
+    text: [
+      'Raising a tall glass to everything you overcame, every memory that kept you warm, and every lesson that helped you grow stronger throughout the past year.',
+      'May this new year surprise you with bold opportunities, unforgettable laughter, and good company wherever you go. Cheers to fresh chapters and golden nights ahead!',
+    ].join('\n\n'),
   },
   {
     label: 'Cozy Lantern Wish',
-    text: 'Sending a glowing sky lantern filled with gratitude your way tonight. Thank you for bringing kindness and light into the past year. May every hope you carry quietly in your heart rise brightly and find its way home throughout the coming year.',
+    text: [
+      'Sending a glowing sky lantern filled with gratitude your way tonight. Thank you for bringing light, honesty, and steady encouragement into the year we are leaving behind.',
+      'May every hope you carry quietly in your heart rise brightly and find its way home throughout the coming year, bringing comfort when things are busy and joy in every celebration.',
+    ].join('\n\n'),
   },
   {
     label: 'Family Blessing',
-    text: 'May our family gather often around warm tables, share endless stories and laughter, and walk into the new year hand in hand. Wishing everyone health that stays strong, homes filled with comfort, and countless happy milestones worth celebrating together.',
+    text: [
+      'May our family gather often around warm tables, share endless stories and laughter, and walk into the new year hand in hand with grateful hearts.',
+      'Wishing everyone health that stays strong, homes filled with peace and comfort, and countless happy milestones worth celebrating together all year long.',
+    ].join('\n\n'),
   },
 ]

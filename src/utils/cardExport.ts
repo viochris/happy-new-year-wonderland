@@ -1,3 +1,4 @@
+import { assetUrl } from './assetUrl'
 import type { CardFontId, CardMood, WaxSealId } from './cardParams'
 
 interface ExportCardOptions {
@@ -18,128 +19,359 @@ const FONT_STACK: Record<CardFontId, string> = {
   playfair: '"Playfair Display", Georgia, serif',
 }
 
-const THEME_COLORS: Record<
-  CardMood,
-  { bgTop: string; bgBottom: string; border: string; accent: string; text: string; muted: string }
-> = {
+interface CardPalette {
+  bgStart: string
+  bgMid: string
+  bgEnd: string
+  border: string
+  divider: string
+  accent: string
+  text: string
+  muted: string
+  sealBg: string
+}
+
+const THEME_COLORS: Record<CardMood, CardPalette> = {
   'midnight-gold': {
-    bgTop: '#121936',
-    bgBottom: '#070B19',
-    border: '#F7D060',
+    bgStart: '#121936',
+    bgMid: '#0C1228',
+    bgEnd: '#070B19',
+    border: 'rgba(247, 208, 96, 0.55)',
+    divider: 'rgba(247, 208, 96, 0.28)',
     accent: '#F7D060',
     text: '#FAF6EE',
     muted: '#CBD5E8',
+    sealBg: 'rgba(7, 11, 25, 0.85)',
   },
   'lantern-amber': {
-    bgTop: '#241728',
-    bgBottom: '#090C1C',
-    border: '#FF9F45',
+    bgStart: '#231526',
+    bgMid: '#131227',
+    bgEnd: '#080B18',
+    border: 'rgba(255, 159, 69, 0.55)',
+    divider: 'rgba(255, 159, 69, 0.28)',
     accent: '#FF9F45',
     text: '#FAF6EE',
-    muted: '#E2D4C4',
+    muted: '#E8D7C8',
+    sealBg: 'rgba(18, 11, 23, 0.85)',
   },
   'rose-champagne': {
-    bgTop: '#23132B',
-    bgBottom: '#090C1B',
-    border: '#F472B6',
+    bgStart: '#22122A',
+    bgMid: '#12142B',
+    bgEnd: '#070B19',
+    border: 'rgba(244, 114, 182, 0.55)',
+    divider: 'rgba(244, 114, 182, 0.28)',
     accent: '#F472B6',
     text: '#FAF6EE',
-    muted: '#E8D5E8',
+    muted: '#EAD6EA',
+    sealBg: 'rgba(18, 10, 27, 0.85)',
   },
   'moonlight-ivory': {
-    bgTop: '#FAF4E8',
-    bgBottom: '#EFE4CE',
-    border: '#B7791F',
+    bgStart: '#FAF4E8',
+    bgMid: '#F4EAD4',
+    bgEnd: '#EDE0C4',
+    border: 'rgba(183, 121, 31, 0.65)',
+    divider: 'rgba(183, 121, 31, 0.30)',
     accent: '#9C6214',
     text: '#131A2E',
-    muted: '#4A5568',
+    muted: '#3E4A61',
+    sealBg: '#FAF6EE',
   },
 }
 
-function wrapLines(
+function drawRoundedRect(
+  ctx: CanvasRenderingContext2D,
+  x: number,
+  y: number,
+  w: number,
+  h: number,
+  r: number,
+) {
+  ctx.beginPath()
+  ctx.moveTo(x + r, y)
+  ctx.arcTo(x + w, y, x + w, y + h, r)
+  ctx.arcTo(x + w, y + h, x, y + h, r)
+  ctx.arcTo(x, y + h, x, y, r)
+  ctx.arcTo(x, y, x + w, y, r)
+  ctx.closePath()
+}
+
+function wrapParagraphs(
   ctx: CanvasRenderingContext2D,
   text: string,
   maxWidth: number,
 ): string[] {
-  const words = text.split(/\s+/).filter(Boolean)
+  const paragraphs = text.split(/\n{2,}|\n/).map((p) => p.trim())
   const lines: string[] = []
-  let current = ''
 
-  for (const word of words) {
-    const candidate = current ? `${current} ${word}` : word
-    if (ctx.measureText(candidate).width <= maxWidth) {
-      current = candidate
-    } else {
-      if (current) lines.push(current)
-      current = word
+  paragraphs.forEach((paragraph, pIdx) => {
+    if (!paragraph) return
+    const words = paragraph.split(/\s+/).filter(Boolean)
+    let current = ''
+    for (const word of words) {
+      const candidate = current ? `${current} ${word}` : word
+      if (ctx.measureText(candidate).width <= maxWidth) {
+        current = candidate
+      } else {
+        if (current) lines.push(current)
+        current = word
+      }
     }
-  }
-  if (current) lines.push(current)
-  return lines.slice(0, 12)
+    if (current) lines.push(current)
+    if (pIdx < paragraphs.length - 1) {
+      lines.push('') // blank line between paragraphs
+    }
+  })
+
+  return lines
 }
 
-export function renderCardToPngDataUrl(options: ExportCardOptions): string {
-  const canvas = document.createElement('canvas')
-  canvas.width = 1200
-  canvas.height = 840
-  const ctx = canvas.getContext('2d')
-  if (!ctx) return ''
+function loadImage(src: string): Promise<HTMLImageElement | null> {
+  return new Promise((resolve) => {
+    const img = new Image()
+    img.crossOrigin = 'anonymous'
+    img.onload = () => resolve(img)
+    img.onerror = () => resolve(null)
+    img.src = src
+  })
+}
 
+function drawSealEmblem(
+  ctx: CanvasRenderingContext2D,
+  seal: WaxSealId,
+  cx: number,
+  cy: number,
+  color: string,
+) {
+  ctx.save()
+  ctx.translate(cx, cy)
+  ctx.strokeStyle = color
+  ctx.fillStyle = color
+  ctx.lineWidth = 2.6
+  ctx.lineCap = 'round'
+  ctx.lineJoin = 'round'
+
+  if (seal === 'lantern') {
+    ctx.beginPath()
+    ctx.moveTo(0, -18)
+    ctx.lineTo(0, -12)
+    ctx.moveTo(-8, -12)
+    ctx.lineTo(8, -12)
+    ctx.roundRect(-10, -12, 20, 24, 9)
+    ctx.moveTo(-6, 15)
+    ctx.lineTo(6, 15)
+    ctx.moveTo(0, -4)
+    ctx.lineTo(0, 4)
+    ctx.stroke()
+  } else if (seal === 'clock') {
+    ctx.beginPath()
+    ctx.arc(0, 2, 15, 0, Math.PI * 2)
+    ctx.moveTo(0, -6)
+    ctx.lineTo(0, 2)
+    ctx.lineTo(6, 6)
+    ctx.moveTo(-5, -17)
+    ctx.lineTo(5, -17)
+    ctx.stroke()
+  } else if (seal === 'champagne') {
+    ctx.beginPath()
+    ctx.moveTo(-12, -14)
+    ctx.lineTo(-4, -14)
+    ctx.lineTo(-6, 2)
+    ctx.lineTo(-10, 2)
+    ctx.closePath()
+    ctx.moveTo(-8, 2)
+    ctx.lineTo(-8, 14)
+    ctx.moveTo(-13, 14)
+    ctx.lineTo(-3, 14)
+
+    ctx.moveTo(4, -14)
+    ctx.lineTo(12, -14)
+    ctx.lineTo(10, 2)
+    ctx.lineTo(6, 2)
+    ctx.closePath()
+    ctx.moveTo(8, 2)
+    ctx.lineTo(8, 14)
+    ctx.moveTo(3, 14)
+    ctx.lineTo(13, 14)
+    ctx.stroke()
+  } else {
+    // starburst crest
+    ctx.beginPath()
+    ctx.arc(0, 0, 14, 0, Math.PI * 2)
+    ctx.moveTo(0, -20)
+    ctx.lineTo(0, 20)
+    ctx.moveTo(-20, 0)
+    ctx.lineTo(20, 0)
+    ctx.stroke()
+  }
+
+  ctx.restore()
+}
+
+export async function renderCardToPngDataUrl(
+  options: ExportCardOptions,
+): Promise<string> {
+  if (typeof document !== 'undefined' && document.fonts?.ready) {
+    try {
+      await document.fonts.ready
+    } catch {
+      // Continue with fallback fonts if font loading throws
+    }
+  }
+
+  const stampImg = await loadImage(assetUrl('media/poster-summer.jpg'))
+
+  const width = 1200
+  const padX = 88
+  const innerW = width - padX * 2
   const palette = THEME_COLORS[options.mood]
   const fontFamily = FONT_STACK[options.font]
 
-  const grad = ctx.createLinearGradient(0, 0, 1200, 840)
-  grad.addColorStop(0, palette.bgTop)
-  grad.addColorStop(1, palette.bgBottom)
-  ctx.fillStyle = grad
-  ctx.fillRect(0, 0, 1200, 840)
+  const bodySize =
+    options.font === 'great-vibes'
+      ? 42
+      : options.font === 'dancing-script' || options.font === 'caveat'
+        ? 36
+        : 31
+  const lineHeight = options.font === 'great-vibes' ? bodySize * 1.42 : bodySize * 1.5
 
-  // Double Art-Deco Frame
+  // Measure lines first so height fits the full 2-paragraph card cleanly
+  const measureCanvas = document.createElement('canvas')
+  const mCtx = measureCanvas.getContext('2d')
+  if (!mCtx) return ''
+  mCtx.font = `400 ${bodySize}px ${fontFamily}`
+  const bodyLines = wrapParagraphs(mCtx, options.msg, innerW)
+
+  const headerHeight = 200
+  const salutationSpace = 110
+  const bodyHeight = bodyLines.reduce(
+    (sum, line) => sum + (line === '' ? lineHeight * 0.65 : lineHeight),
+    0,
+  )
+  const footerHeight = 175
+  const height = Math.max(820, Math.ceil(headerHeight + salutationSpace + bodyHeight + footerHeight))
+
+  const canvas = document.createElement('canvas')
+  canvas.width = width
+  canvas.height = height
+  const ctx = canvas.getContext('2d')
+  if (!ctx) return ''
+
+  // Rounded outer card gradient matching StageKeepsake
+  drawRoundedRect(ctx, 18, 18, width - 36, height - 36, 32)
+  const grad = ctx.createLinearGradient(0, 0, width, height)
+  grad.addColorStop(0, palette.bgStart)
+  grad.addColorStop(0.5, palette.bgMid)
+  grad.addColorStop(1, palette.bgEnd)
+  ctx.fillStyle = grad
+  ctx.fill()
   ctx.strokeStyle = palette.border
   ctx.lineWidth = 4
-  ctx.strokeRect(36, 36, 1128, 768)
-  ctx.lineWidth = 1.5
-  ctx.globalAlpha = 0.55
-  ctx.strokeRect(52, 52, 1096, 736)
-  ctx.globalAlpha = 1
+  ctx.stroke()
 
-  // Postmark Badge
-  ctx.fillStyle = palette.accent
+  // Postmark badge (-2 deg tilt)
+  ctx.save()
+  ctx.translate(padX, 92)
+  ctx.rotate((-2 * Math.PI) / 180)
+  const postmarkText = `HAPPY NEW YEAR · JAN 01 · ${options.year}`
   ctx.font = '600 20px "JetBrains Mono", monospace'
-  ctx.fillText(`HAPPY NEW YEAR ${options.year} · POSTMARK JAN 01`, 92, 118)
+  const pmW = ctx.measureText(postmarkText).width + 36
+  drawRoundedRect(ctx, 0, -26, pmW, 44, 10)
+  ctx.strokeStyle = palette.border
+  ctx.lineWidth = 2
+  ctx.stroke()
+  ctx.fillStyle = palette.accent
+  ctx.fillText(postmarkText, 18, 3)
+  ctx.restore()
+
+  ctx.fillStyle = palette.muted
+  ctx.font = '500 20px "Plus Jakarta Sans", sans-serif'
+  ctx.fillText('Air Mail Keepsake · New Year Edition', padX, 146)
+
+  // Perforated Postage Stamp (+2 deg tilt)
+  ctx.save()
+  ctx.translate(width - padX - 70, 108)
+  ctx.rotate((2 * Math.PI) / 180)
+  drawRoundedRect(ctx, -66, -54, 132, 108, 8)
+  ctx.fillStyle = '#FAF6EE'
+  ctx.shadowColor = 'rgba(7, 11, 25, 0.42)'
+  ctx.shadowBlur = 16
+  ctx.fill()
+  ctx.shadowBlur = 0
+  ctx.setLineDash([5, 4])
+  ctx.strokeStyle = 'rgba(7, 11, 25, 0.45)'
+  ctx.lineWidth = 2
+  drawRoundedRect(ctx, -60, -48, 120, 96, 5)
+  ctx.stroke()
+  ctx.setLineDash([])
+  if (stampImg) {
+    ctx.save()
+    drawRoundedRect(ctx, -54, -42, 108, 84, 4)
+    ctx.clip()
+    ctx.drawImage(stampImg, -54, -42, 108, 84)
+    ctx.restore()
+  } else {
+    ctx.fillStyle = '#0B1024'
+    ctx.fillRect(-54, -42, 108, 84)
+  }
+  ctx.restore()
+
+  // Top divider
+  ctx.strokeStyle = palette.divider
+  ctx.lineWidth = 2
+  ctx.beginPath()
+  ctx.moveTo(padX, headerHeight)
+  ctx.lineTo(width - padX, headerHeight)
+  ctx.stroke()
 
   // Salutation
   ctx.fillStyle = palette.accent
-  ctx.font = `600 58px ${fontFamily}`
-  ctx.fillText(`Dear ${options.to || 'Friend'},`, 92, 224)
+  const salutationSize = options.font === 'great-vibes' ? 74 : 58
+  ctx.font = `600 ${salutationSize}px ${fontFamily}`
+  ctx.fillText(`Dear ${options.to || 'Friend'},`, padX, headerHeight + 82)
 
-  // Body Message
+  // Body paragraphs
   ctx.fillStyle = palette.text
-  const bodySize = options.font === 'great-vibes' ? 38 : 30
-  ctx.font = `500 ${bodySize}px ${fontFamily}`
-  const lines = wrapLines(ctx, options.msg, 1010)
-  let y = 296
-  for (const line of lines) {
-    ctx.fillText(line, 92, y)
-    y += bodySize * 1.42
+  ctx.font = `400 ${bodySize}px ${fontFamily}`
+  let cursorY = headerHeight + salutationSpace + 44
+  for (const line of bodyLines) {
+    if (line === '') {
+      cursorY += lineHeight * 0.65
+      continue
+    }
+    ctx.fillText(line, padX, cursorY)
+    cursorY += lineHeight
   }
 
-  // Divider & Signature
-  ctx.strokeStyle = palette.border
-  ctx.globalAlpha = 0.35
+  // Bottom divider
+  const dividerY = height - footerHeight + 18
+  ctx.strokeStyle = palette.divider
+  ctx.lineWidth = 2
   ctx.beginPath()
-  ctx.moveTo(92, 668)
-  ctx.lineTo(1108, 668)
+  ctx.moveTo(padX, dividerY)
+  ctx.lineTo(width - padX, dividerY)
   ctx.stroke()
-  ctx.globalAlpha = 1
 
+  // Signature block
   ctx.fillStyle = palette.muted
   ctx.font = '600 18px "Plus Jakarta Sans", sans-serif'
-  ctx.fillText(`SEAL: ${options.seal.toUpperCase()}`, 92, 718)
+  ctx.fillText(`CELEBRATION TOAST · ${options.year}`, padX, dividerY + 46)
 
   ctx.fillStyle = palette.accent
-  ctx.font = `600 46px ${fontFamily}`
-  ctx.fillText(`Warmly, ${options.from || 'Alex'}`, 92, 764)
+  const sigSize = options.font === 'great-vibes' ? 60 : 46
+  ctx.font = `600 ${sigSize}px ${fontFamily}`
+  ctx.fillText(`Warmly, ${options.from || 'Silvio Christian, Joe'}`, padX, dividerY + 108)
+
+  // Wax Seal Badge
+  const sealCx = width - padX - 46
+  const sealCy = dividerY + 74
+  ctx.beginPath()
+  ctx.arc(sealCx, sealCy, 46, 0, Math.PI * 2)
+  ctx.fillStyle = palette.sealBg
+  ctx.fill()
+  ctx.strokeStyle = palette.accent
+  ctx.lineWidth = 3
+  ctx.stroke()
+  drawSealEmblem(ctx, options.seal, sealCx, sealCy, palette.accent)
 
   return canvas.toDataURL('image/png')
 }

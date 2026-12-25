@@ -45,7 +45,7 @@ export function StageKeepsake({
 
   const [isEnvelopeOpen, setIsEnvelopeOpen] = useState(true)
   const [copyStatus, setCopyStatus] = useState<'idle' | 'copied' | 'fallback'>('idle')
-  const [downloadStatus, setDownloadStatus] = useState<'idle' | 'done'>('idle')
+  const [downloadStatus, setDownloadStatus] = useState<'idle' | 'working' | 'done'>('idle')
   const [shareUrlPreview, setShareUrlPreview] = useState('')
   const [isReadingAloud, setIsReadingAloud] = useState(false)
   const [quoteIdx, setQuoteIdx] = useState(0)
@@ -149,8 +149,9 @@ export function StageKeepsake({
     }
   }
 
-  const handleDownloadPng = () => {
-    const dataUrl = renderCardToPngDataUrl({
+  const handleDownloadPng = async () => {
+    setDownloadStatus('working')
+    const dataUrl = await renderCardToPngDataUrl({
       to: card.to,
       from: card.from,
       msg: card.msg,
@@ -159,7 +160,11 @@ export function StageKeepsake({
       seal: card.seal,
       year: upcomingYear,
     })
-    if (!dataUrl) return
+    if (!dataUrl) {
+      setDownloadStatus('idle')
+      onNotify('Could not generate card PNG in this browser.')
+      return
+    }
     const link = document.createElement('a')
     link.href = dataUrl
     link.download = `happy-new-year-${upcomingYear}-${card.to.toLowerCase().replace(/[^a-z0-9]+/g, '-') || 'card'}.png`
@@ -168,6 +173,61 @@ export function StageKeepsake({
     setDownloadStatus('done')
     onNotify('Downloaded your New Year keepsake card as PNG!')
     window.setTimeout(() => setDownloadStatus('idle'), 3000)
+  }
+
+  const handleShareWhatsApp = async () => {
+    const originAndPath = `${window.location.origin}${window.location.pathname}`
+    const shareUrl = buildShareUrl(originAndPath, {
+      to: card.to,
+      from: card.from,
+      msg: card.msg,
+      mood: card.mood,
+      font: card.font,
+      seal: card.seal,
+    })
+
+    // Draft companion message for WhatsApp (user can review and adjust anytime)
+    const companionText = [
+      `Happy New Year ${upcomingYear}, ${card.to}!`,
+      `I prepared a small New Year greeting card with fireworks, music, and a personal note just for you.`,
+      `Open your card here: ${shareUrl}`,
+      `With warm wishes, ${card.from}`,
+    ].join('\n\n')
+
+    const dataUrl = await renderCardToPngDataUrl({
+      to: card.to,
+      from: card.from,
+      msg: card.msg,
+      mood: card.mood,
+      font: card.font,
+      seal: card.seal,
+      year: upcomingYear,
+    })
+
+    // If browser supports sharing files (most mobile phones), attach PNG + text together
+    if (dataUrl && typeof navigator !== 'undefined' && navigator.share && navigator.canShare) {
+      try {
+        const res = await fetch(dataUrl)
+        const blob = await res.blob()
+        const file = new File([blob], `happy-new-year-${upcomingYear}.png`, {
+          type: 'image/png',
+        })
+        if (navigator.canShare({ files: [file] })) {
+          await navigator.share({
+            text: companionText,
+            files: [file],
+          })
+          onNotify('Shared your card to WhatsApp!')
+          return
+        }
+      } catch {
+        // Fall through to WhatsApp web/app text share
+      }
+    }
+
+    const waUrl = `https://wa.me/?text=${encodeURIComponent(companionText)}`
+    window.open(waUrl, '_blank', 'noopener,noreferrer')
+    onNotify('Opened WhatsApp with your greeting message and card link!')
   }
 
   const handleReadAloud = () => {
@@ -349,12 +409,25 @@ export function StageKeepsake({
 
               <button
                 type="button"
-                onClick={handleDownloadPng}
+                onClick={() => void handleDownloadPng()}
+                disabled={downloadStatus === 'working'}
                 className="press-scale min-h-11 rounded-xl border border-[#F7D060]/45 bg-[#070B19] px-4 text-xs font-semibold text-[#FAF6EE] hover:border-[#F7D060] hover:text-[#F7D060]"
               >
-                {downloadStatus === 'done' ? 'PNG Downloaded!' : 'Download PNG Card'}
+                {downloadStatus === 'working'
+                  ? 'Rendering PNG...'
+                  : downloadStatus === 'done'
+                    ? 'PNG Downloaded!'
+                    : 'Download PNG Card'}
               </button>
             </div>
+
+            <button
+              type="button"
+              onClick={() => void handleShareWhatsApp()}
+              className="press-scale inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-[#25D366]/55 bg-[#25D366]/18 px-4 text-xs font-semibold text-[#A7F3C4] hover:bg-[#25D366] hover:text-[#070B19]"
+            >
+              <span>Share on WhatsApp</span>
+            </button>
 
             {shareUrlPreview && copyStatus === 'fallback' && (
               <div className="rounded-xl border border-[#F7D060]/35 bg-[#070B19] p-2.5">
@@ -450,7 +523,7 @@ export function StageKeepsake({
                 </p>
 
                 <p
-                  className={`${activeFont.className} ${bodySizeClass} mt-5 min-h-28 ${activeMood.textColorClass}`}
+                  className={`${activeFont.className} ${bodySizeClass} mt-5 min-h-28 whitespace-pre-line ${activeMood.textColorClass}`}
                 >
                   {card.msg}
                 </p>

@@ -48,7 +48,7 @@ export function EditCardModal({
     onSave({
       to: toVal.trim().slice(0, 48),
       from: fromVal.trim().slice(0, 48),
-      msg: msgVal.trim().slice(0, 600),
+      msg: msgVal.trim().slice(0, 1200),
     })
     onClose()
   }
@@ -135,8 +135,8 @@ export function EditCardModal({
             </label>
             <textarea
               id="modal-msg"
-              rows={4}
-              maxLength={600}
+              rows={6}
+              maxLength={1200}
               value={msgVal}
               onChange={(e) => setMsgVal(e.target.value)}
               className="mt-1.5 w-full rounded-xl border border-[#FAF6EE]/18 bg-[#070B19] px-3.5 py-2.5 text-sm text-[#FAF6EE] focus:border-[#F7D060]"
