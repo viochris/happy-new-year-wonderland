@@ -89,11 +89,15 @@ export function StageLounge({
           <CardFiligree />
 
           <div>
-            <div className="flex flex-wrap items-center justify-between gap-2">
+            <div>
               <h2 className="font-editorial text-2xl font-bold text-[#FAF6EE]">
                 {activeScene.title}
               </h2>
-              <div className="flex flex-wrap gap-1.5" role="tablist" aria-label="Cinema scenes">
+              <div
+                className="mt-3 grid grid-cols-3 gap-1.5 sm:gap-2"
+                role="tablist"
+                aria-label="Cinema scenes"
+              >
                 {LOUNGE_SCENES.map((scene, idx) => (
                   <button
                     key={scene.id}
@@ -104,7 +108,7 @@ export function StageLounge({
                       setSceneIdx(idx)
                       celebrationAudio.playLightChime(idx + 3)
                     }}
-                    className={`press-scale min-h-10 rounded-lg px-2.5 text-xs font-semibold ${
+                    className={`press-scale flex min-h-10 items-center justify-center rounded-lg px-2 py-1.5 text-center text-[11px] font-semibold leading-tight sm:px-2.5 sm:text-xs ${
                       idx === sceneIdx
                         ? 'bg-[#F7D060] text-[#070B19]'
                         : 'border border-[#FAF6EE]/15 bg-[#070B19]/75 text-[#CBD5E8] hover:border-[#F7D060]/55'
