@@ -135,76 +135,23 @@ function loadImage(src: string): Promise<HTMLImageElement | null> {
   })
 }
 
-function drawSealEmblem(
-  ctx: CanvasRenderingContext2D,
-  seal: WaxSealId,
-  cx: number,
-  cy: number,
-  color: string,
-) {
-  ctx.save()
-  ctx.translate(cx, cy)
-  ctx.strokeStyle = color
-  ctx.fillStyle = color
-  ctx.lineWidth = 2.6
-  ctx.lineCap = 'round'
-  ctx.lineJoin = 'round'
-
-  if (seal === 'lantern') {
-    ctx.beginPath()
-    ctx.moveTo(0, -18)
-    ctx.lineTo(0, -12)
-    ctx.moveTo(-8, -12)
-    ctx.lineTo(8, -12)
-    ctx.roundRect(-10, -12, 20, 24, 9)
-    ctx.moveTo(-6, 15)
-    ctx.lineTo(6, 15)
-    ctx.moveTo(0, -4)
-    ctx.lineTo(0, 4)
-    ctx.stroke()
-  } else if (seal === 'clock') {
-    ctx.beginPath()
-    ctx.arc(0, 2, 15, 0, Math.PI * 2)
-    ctx.moveTo(0, -6)
-    ctx.lineTo(0, 2)
-    ctx.lineTo(6, 6)
-    ctx.moveTo(-5, -17)
-    ctx.lineTo(5, -17)
-    ctx.stroke()
-  } else if (seal === 'champagne') {
-    ctx.beginPath()
-    ctx.moveTo(-12, -14)
-    ctx.lineTo(-4, -14)
-    ctx.lineTo(-6, 2)
-    ctx.lineTo(-10, 2)
-    ctx.closePath()
-    ctx.moveTo(-8, 2)
-    ctx.lineTo(-8, 14)
-    ctx.moveTo(-13, 14)
-    ctx.lineTo(-3, 14)
-
-    ctx.moveTo(4, -14)
-    ctx.lineTo(12, -14)
-    ctx.lineTo(10, 2)
-    ctx.lineTo(6, 2)
-    ctx.closePath()
-    ctx.moveTo(8, 2)
-    ctx.lineTo(8, 14)
-    ctx.moveTo(3, 14)
-    ctx.lineTo(13, 14)
-    ctx.stroke()
-  } else {
-    // starburst crest
-    ctx.beginPath()
-    ctx.arc(0, 0, 14, 0, Math.PI * 2)
-    ctx.moveTo(0, -20)
-    ctx.lineTo(0, 20)
-    ctx.moveTo(-20, 0)
-    ctx.lineTo(20, 0)
-    ctx.stroke()
+function getSealSvgInner(seal: WaxSealId): string {
+  switch (seal) {
+    case 'lantern':
+      return '<path d="M12 2v3"/><path d="M8 5h8"/><path d="M7 8c0-1.7 2.2-3 5-3s5 1.3 5 3v6c0 2.5-2.2 4.5-5 4.5S7 16.5 7 14V8z"/><path d="M9.5 18.5h5"/><path d="M12 10v3"/>'
+    case 'clock':
+      return '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 1.5"/><path d="M10 3h4"/>'
+    case 'champagne':
+      return '<path d="M7 4h4l-.8 6.5a2 2 0 0 1-2 1.8h-.4a2 2 0 0 1-2-1.8L5 4h2z"/><path d="M8 12.3V19M5.5 19h5"/><path d="M14.5 4h4l-1.5 6.5a2 2 0 0 1-2 1.6h-.2a2 2 0 0 1-2-1.8L14.5 4z"/><path d="M15.8 12.1V19M13.5 19h4.6"/>'
+    case 'starburst':
+    default:
+      return '<circle cx="12" cy="12" r="7"/><path d="M12 3.5c1.2 0 1.8.9 2.9 1.2 1.1.3 2-.1 2.8.8.8.8.4 1.7.8 2.8.3 1.1 1.2 1.7 1.2 2.9s-.9 1.8-1.2 2.9c-.3 1.1.1 2-.8 2.8-.8.8-1.7.4-2.8.8-1.1.3-1.7 1.2-2.9 1.2s-1.8-.9-2.9-1.2c-1.1-.3-2 .1-2.8-.8-.8-.8-.4-1.7-.8-2.8-.3-1.1-1.2-1.7-1.2-2.9s.9-1.8 1.2-2.9c.3-1.1-.1-2 .8-2.8.8-.8 1.7-.4 2.8-.8 1.1-.3 1.7-1.2 2.9-1.2z"/><path d="M12 9v6M9 12h6"/>'
   }
+}
 
-  ctx.restore()
+function loadSealImage(seal: WaxSealId, color: string): Promise<HTMLImageElement | null> {
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${getSealSvgInner(seal)}</svg>`
+  return loadImage(`data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`)
 }
 
 export async function renderCardToPngDataUrl(
@@ -218,12 +165,15 @@ export async function renderCardToPngDataUrl(
     }
   }
 
-  const stampImg = await loadImage(assetUrl('media/poster-summer.jpg'))
+  const palette = THEME_COLORS[options.mood]
+  const [stampImg, sealImg] = await Promise.all([
+    loadImage(assetUrl('media/poster-summer.jpg')),
+    loadSealImage(options.seal, palette.accent),
+  ])
 
   const width = 1200
   const padX = 88
   const innerW = width - padX * 2
-  const palette = THEME_COLORS[options.mood]
   const fontFamily = FONT_STACK[options.font]
 
   const bodySize =
@@ -372,7 +322,9 @@ export async function renderCardToPngDataUrl(
   ctx.strokeStyle = palette.accent
   ctx.lineWidth = 3
   ctx.stroke()
-  drawSealEmblem(ctx, options.seal, sealCx, sealCy, palette.accent)
+  if (sealImg) {
+    ctx.drawImage(sealImg, sealCx - 24, sealCy - 24, 48, 48)
+  }
 
   return canvas.toDataURL('image/png')
 }
