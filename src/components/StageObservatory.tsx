@@ -229,7 +229,7 @@ export function StageObservatory({
         <div
           role="tablist"
           aria-label="Fireworks celebration scenes"
-          className="mt-3 grid grid-cols-1 gap-2 md:grid-cols-3"
+          className="mt-3 grid grid-cols-3 gap-1.5 sm:gap-2"
         >
           {FIREWORKS_VIDEOS.map((clip, idx) => {
             const selected = idx === clipIdx
@@ -240,7 +240,7 @@ export function StageObservatory({
                 role="tab"
                 aria-selected={selected}
                 onClick={() => setClipIdx(idx)}
-                className={`press-scale flex min-h-14 flex-col items-center justify-center gap-0.5 rounded-xl border px-3 py-2 text-center text-xs font-semibold transition-colors ${
+                className={`press-scale flex min-h-14 min-w-0 flex-col items-center justify-center gap-0.5 rounded-xl border px-1.5 py-2 text-center text-[11px] font-semibold transition-colors sm:px-3 sm:text-xs ${
                   selected
                     ? 'border-[#F7D060] bg-[#F7D060] text-[#070B19]'
                     : 'border-[#FAF6EE]/15 bg-[#070B19]/70 text-[#CBD5E8] hover:border-[#F7D060]/60 hover:text-[#FAF6EE]'
@@ -250,7 +250,7 @@ export function StageObservatory({
                   {idx + 1}. {clip.title}
                 </span>
                 <span
-                  className={`text-[11px] font-medium leading-tight ${
+                  className={`text-[10px] font-medium leading-tight sm:text-[11px] ${
                     selected ? 'text-[#070B19]/75' : 'text-[#F7D060]'
                   }`}
                 >
