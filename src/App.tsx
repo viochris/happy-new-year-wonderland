@@ -101,7 +101,7 @@ export function App() {
   return (
     <div
       onClick={handleSkyClick}
-      className={`gala-backdrop relative flex min-h-screen flex-col justify-between overflow-x-hidden text-[#FAF6EE] ${
+      className={`gala-backdrop relative flex min-h-[100svh] flex-col justify-between overflow-x-hidden text-[#FAF6EE] ${
         motionPaused ? 'motion-paused' : ''
       }`}
     >
@@ -132,7 +132,7 @@ export function App() {
         <div
           role="status"
           aria-live="polite"
-          className="pointer-events-none fixed left-1/2 top-16 z-40 -translate-x-1/2 rounded-xl border border-[#F7D060]/60 bg-[#070B19]/92 px-4 py-2 text-xs font-semibold text-[#F7D060] shadow-xl backdrop-blur-md"
+          className="pointer-events-none fixed left-1/2 top-14 z-40 max-w-[calc(100vw-2rem)] -translate-x-1/2 rounded-xl border border-[#F7D060]/60 bg-[#070B19]/92 px-4 py-2 text-center text-xs font-semibold text-[#F7D060] shadow-xl backdrop-blur-md sm:top-16"
         >
           {statusToast}
         </div>
@@ -206,7 +206,7 @@ export function App() {
         </main>
       </div>
 
-      <footer className="relative z-10 mx-auto w-full max-w-[1040px] px-4 pb-8 pt-2 sm:px-6">
+      <footer className="relative z-10 mx-auto w-full max-w-[1040px] px-4 pb-[max(2rem,env(safe-area-inset-bottom))] pt-2 sm:px-6">
         <div className="flex flex-col items-center justify-between gap-3 rounded-2xl border border-[#FAF6EE]/12 bg-[#070B19]/78 px-5 py-3.5 text-center backdrop-blur-md sm:flex-row sm:text-left">
           <p className="text-xs text-[#CBD5E8]">
             Happy New Year {target.year} · Midnight Gala Observatory ·{' '}

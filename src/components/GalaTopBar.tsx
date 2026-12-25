@@ -35,7 +35,7 @@ export function GalaTopBar({
   onTriggerFireworks,
 }: GalaTopBarProps) {
   return (
-    <header className="relative z-20 mx-auto w-full max-w-[1140px] px-4 pt-12 sm:px-6 sm:pt-14">
+    <header className="relative z-20 mx-auto w-full max-w-[1140px] px-3 pt-[max(3.5rem,calc(env(safe-area-inset-top)+3rem))] sm:px-6 sm:pt-14">
       <div className="flex flex-col items-center justify-between gap-2.5 lg:flex-row">
         {/* 4-Stage Theater Rail */}
         <nav
@@ -45,7 +45,7 @@ export function GalaTopBar({
           <div
             role="tablist"
             aria-label="Gala rooms"
-            className="grid grid-cols-2 gap-1 sm:flex sm:items-center sm:justify-center"
+            className="grid grid-cols-2 gap-1.5 sm:flex sm:items-center sm:justify-center sm:gap-1"
           >
             {STAGES.map((stage) => {
               const selected = stage.id === activeStage
@@ -80,7 +80,7 @@ export function GalaTopBar({
         </nav>
 
         {/* Streamlined 4 High-Impact Utility Controls */}
-        <div className="flex flex-wrap items-center justify-center gap-1.5 rounded-2xl border border-[#FAF6EE]/18 bg-[#0B1024]/82 p-1.5 backdrop-blur-md lg:flex-nowrap">
+        <div className="grid w-full grid-cols-2 gap-1.5 rounded-2xl border border-[#FAF6EE]/18 bg-[#0B1024]/82 p-1.5 backdrop-blur-md sm:flex sm:w-auto sm:flex-wrap sm:items-center sm:justify-center lg:flex-nowrap">
           <button
             type="button"
             onClick={onOpenEditCard}
@@ -93,7 +93,7 @@ export function GalaTopBar({
             type="button"
             onClick={onToggleMusic}
             aria-pressed={audioState.isPlaying}
-            className={`press-scale inline-flex min-h-11 items-center gap-1.5 whitespace-nowrap rounded-xl px-3 text-xs font-semibold ${
+            className={`press-scale inline-flex min-h-11 items-center justify-center gap-1.5 whitespace-nowrap rounded-xl px-3 text-xs font-semibold ${
               audioState.isPlaying
                 ? 'bg-[#FF9F45] text-[#070B19]'
                 : 'border border-[#FAF6EE]/20 bg-[#070B19]/70 text-[#FAF6EE] hover:border-[#F7D060]'
@@ -114,7 +114,7 @@ export function GalaTopBar({
           <button
             type="button"
             onClick={onTriggerFireworks}
-            className="press-scale inline-flex min-h-11 items-center gap-1.5 whitespace-nowrap rounded-xl bg-[#F472B6] px-3 text-xs font-semibold text-[#070B19] hover:bg-[#f9a8d4]"
+            className="press-scale inline-flex min-h-11 items-center justify-center gap-1.5 whitespace-nowrap rounded-xl bg-[#F472B6] px-3 text-xs font-semibold text-[#070B19] hover:bg-[#f9a8d4]"
           >
             <SparklerGlyph className="h-3.5 w-3.5 shrink-0" />
             <span>Fireworks!</span>

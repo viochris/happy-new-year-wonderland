@@ -219,10 +219,10 @@ export function GalaDecorations({ onBulbChime }: GalaDecorationsProps) {
         </div>
       </div>
 
-      {/* Outer Left Gutter Hanging Ornaments (Strictly outside 1040px safe center) */}
+      {/* Outer Left Gutter Hanging Ornaments (Only when side margin comfortably clears 1040px stage) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none fixed left-5 top-16 z-10 hidden h-[68vh] w-28 flex-col justify-between xl:flex"
+        className="pointer-events-none fixed left-5 top-16 z-10 hidden h-[68vh] w-28 flex-col justify-between min-[1360px]:flex"
       >
         <div className="ornament-sway flex flex-col items-center">
           <div className="h-16 w-px bg-gradient-to-b from-[#F7D060]/60 to-[#F7D060]" />
@@ -252,10 +252,10 @@ export function GalaDecorations({ onBulbChime }: GalaDecorationsProps) {
         </div>
       </div>
 
-      {/* Outer Right Gutter Hanging Ornaments (Strictly outside 1040px safe center) */}
+      {/* Outer Right Gutter Hanging Ornaments (Only when side margin comfortably clears 1040px stage) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none fixed right-5 top-16 z-10 hidden h-[68vh] w-28 flex-col justify-between xl:flex"
+        className="pointer-events-none fixed right-5 top-16 z-10 hidden h-[68vh] w-28 flex-col justify-between min-[1360px]:flex"
       >
         <div className="ornament-sway flex flex-col items-center" style={{ animationDelay: '0.6s' }}>
           <div className="h-16 w-px bg-gradient-to-b from-[#F472B6]/60 to-[#F7D060]" />
@@ -283,7 +283,7 @@ export function GalaDecorations({ onBulbChime }: GalaDecorationsProps) {
       {/* Rich Multi-Depth Illuminated Metropolis Skyline Panorama */}
       <div
         aria-hidden="true"
-        className="pointer-events-none fixed inset-x-0 bottom-0 z-[1] h-[38vh] min-h-[240px] max-h-[380px] overflow-hidden"
+        className="pointer-events-none fixed inset-x-0 bottom-0 z-[1] h-[clamp(140px,34vh,340px)] overflow-hidden"
       >
         {/* Warm Horizon City Glow */}
         <div className="absolute inset-x-0 bottom-12 h-40 bg-gradient-to-t from-[#FF9F45]/20 via-[#F472B6]/10 to-transparent" />

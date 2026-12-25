@@ -171,7 +171,7 @@ export function StageLounge({
               New Year blessings.
             </p>
 
-            <div className="mt-4 grid grid-cols-3 gap-2.5 sm:gap-3">
+            <div className="mt-4 grid grid-cols-3 gap-2 sm:gap-3">
               {CELEBRATION_MASCOTS.map((mascot) => {
                 const isSelected = mascot.id === activeMascot.id
                 return (
@@ -180,7 +180,7 @@ export function StageLounge({
                     type="button"
                     onClick={(e) => handleMascotClick(mascot.id, e.currentTarget, e)}
                     aria-pressed={isSelected}
-                    className={`press-scale hover-lift flex flex-col items-center rounded-xl border p-2 text-center sm:p-3 ${
+                    className={`press-scale hover-lift flex min-w-0 flex-col items-center rounded-xl border p-2 text-center sm:p-3 ${
                       isSelected
                         ? 'border-[#F7D060] bg-[#070B19]'
                         : 'border-[#FAF6EE]/14 bg-[#070B19]/70 hover:border-[#F7D060]/55'
@@ -191,9 +191,9 @@ export function StageLounge({
                       alt={mascot.alt}
                       width={360}
                       height={360}
-                      className="aspect-square w-full max-w-[108px] rounded-xl object-cover"
+                      className="aspect-square w-full max-w-[96px] rounded-xl object-cover sm:max-w-[108px]"
                     />
-                    <span className="font-display mt-2 text-sm font-semibold leading-tight text-[#FAF6EE] sm:text-lg">
+                    <span className="font-display mt-2 text-[13px] font-semibold leading-tight text-[#FAF6EE] sm:text-lg">
                       {mascot.name}
                     </span>
                     <span className="mt-0.5 hidden text-[11px] text-[#CBD5E8] sm:block">
