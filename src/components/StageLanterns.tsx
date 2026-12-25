@@ -15,11 +15,15 @@ import { CloseCrossGlyph, LanternGlyph, WaxSealGlyph } from './Icons'
 
 interface StageLanternsProps {
   motionPaused: boolean
+  openedIds: string[]
+  onOpenLanternId: (id: string) => void
   onLanternBurst: () => void
 }
 
 export function StageLanterns({
   motionPaused,
+  openedIds,
+  onOpenLanternId,
   onLanternBurst,
 }: StageLanternsProps) {
   const sectionRef = useRef<HTMLElement | null>(null)
@@ -29,7 +33,6 @@ export function StageLanterns({
   const [selectedEnvelope, setSelectedEnvelope] = useState<SkyEnvelopeWish | null>(
     null,
   )
-  const [openedIds, setOpenedIds] = useState<string[]>([])
   const [userWishes, setUserWishes] = useState<UserWish[]>(() => loadUserWishes())
 
   const [authorInput, setAuthorInput] = useState('')
@@ -74,7 +77,7 @@ export function StageLanterns({
   ) => {
     lastTriggerRef.current = triggerEl
     setSelectedEnvelope(item)
-    setOpenedIds((prev) => (prev.includes(item.id) ? prev : [...prev, item.id]))
+    onOpenLanternId(item.id)
     celebrationAudio.playEnvelopeOpen()
     onLanternBurst()
   }
@@ -392,16 +395,6 @@ export function StageLanterns({
             <p className="font-display mt-3 border-l-2 border-[#F7D060]/60 pl-3 text-lg italic text-[#F7D060]">
               {selectedEnvelope.quote}
             </p>
-
-            <div className="mt-6 flex justify-end">
-              <button
-                type="button"
-                onClick={closeEnvelope}
-                className="press-scale min-h-11 rounded-xl bg-[#F7D060] px-5 py-2.5 text-sm font-semibold text-[#070B19] hover:bg-[#ffe082]"
-              >
-                Keep This Wish
-              </button>
-            </div>
           </div>
         </div>
       )}

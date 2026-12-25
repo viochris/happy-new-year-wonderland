@@ -38,6 +38,7 @@ export function App() {
   const [hasEntered, setHasEntered] = useState(false)
   const [activeStage, setActiveStage] = useState<StageId>('observatory')
   const [isEditModalOpen, setIsEditModalOpen] = useState(false)
+  const [openedLanternIds, setOpenedLanternIds] = useState<string[]>([])
   const [isMidnightPreview] = useState(target.isNewYearDay)
   const [motionPaused, setMotionPaused] = useState(prefersReducedMotionInitial)
   const [statusToast, setStatusToast] = useState<string | null>(null)
@@ -173,6 +174,10 @@ export function App() {
           {activeStage === 'lanterns' && (
             <StageLanterns
               motionPaused={motionPaused}
+              openedIds={openedLanternIds}
+              onOpenLanternId={(id) =>
+                setOpenedLanternIds((prev) => (prev.includes(id) ? prev : [...prev, id]))
+              }
               onLanternBurst={() => fireworksRef.current?.launchBurst()}
             />
           )}
