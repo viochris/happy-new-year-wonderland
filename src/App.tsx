@@ -172,7 +172,6 @@ export function App() {
               motionPaused={motionPaused}
               sharedGreeting={sharedGreeting}
               onToggleMidnightPreview={handleToggleMidnightPreview}
-              onLaunchSkyBurst={(x, y) => fireworksRef.current?.launchBurst(x, y)}
               onLaunchSalvo={() => fireworksRef.current?.launchSalvo()}
               onGoToCard={() => setActiveStage('keepsake')}
             />

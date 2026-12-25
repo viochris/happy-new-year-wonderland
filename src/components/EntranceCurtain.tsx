@@ -71,8 +71,9 @@ export function EntranceCurtain({
         </h1>
 
         <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-[#CBD5E8] sm:text-base">
-          Explore four enchanted midnight stops: a 3D Crystal Ball Drop, glowing sky
-          lanterns, champagne lounge companions, and your keepsake New Year card.
+          Explore four enchanted midnight stops: real fireworks scenes from around
+          the world, glowing sky lanterns, champagne lounge companions, and your
+          keepsake New Year card.
         </p>
 
         <div className="mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row">

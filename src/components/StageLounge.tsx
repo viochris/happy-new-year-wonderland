@@ -117,13 +117,28 @@ export function StageLounge({
             </div>
 
             <figure className="mt-4 overflow-hidden rounded-xl border border-[#FAF6EE]/15 bg-[#070B19]">
-              <img
-                src={assetUrl(activeScene.imagePath)}
-                alt={activeScene.alt}
-                width={640}
-                height={360}
-                className="aspect-video w-full object-cover"
-              />
+              {activeScene.videoPath ? (
+                <video
+                  key={activeScene.id}
+                  src={assetUrl(activeScene.videoPath)}
+                  poster={assetUrl(activeScene.posterPath ?? activeScene.imagePath)}
+                  autoPlay={!motionPaused}
+                  loop
+                  muted
+                  playsInline
+                  preload="metadata"
+                  aria-label={activeScene.alt}
+                  className="aspect-video w-full object-cover"
+                />
+              ) : (
+                <img
+                  src={assetUrl(activeScene.imagePath)}
+                  alt={activeScene.alt}
+                  width={640}
+                  height={360}
+                  className="aspect-video w-full object-cover"
+                />
+              )}
               <figcaption className="px-4 py-2.5 text-xs text-[#CBD5E8]">
                 {activeScene.subtitle}
               </figcaption>
@@ -156,7 +171,7 @@ export function StageLounge({
               New Year blessings.
             </p>
 
-            <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
+            <div className="mt-4 grid grid-cols-3 gap-2.5 sm:gap-3">
               {CELEBRATION_MASCOTS.map((mascot) => {
                 const isSelected = mascot.id === activeMascot.id
                 return (
@@ -165,7 +180,7 @@ export function StageLounge({
                     type="button"
                     onClick={(e) => handleMascotClick(mascot.id, e.currentTarget, e)}
                     aria-pressed={isSelected}
-                    className={`press-scale hover-lift flex flex-col items-center rounded-xl border p-3 text-center ${
+                    className={`press-scale hover-lift flex flex-col items-center rounded-xl border p-2 text-center sm:p-3 ${
                       isSelected
                         ? 'border-[#F7D060] bg-[#070B19]'
                         : 'border-[#FAF6EE]/14 bg-[#070B19]/70 hover:border-[#F7D060]/55'
@@ -176,12 +191,14 @@ export function StageLounge({
                       alt={mascot.alt}
                       width={360}
                       height={360}
-                      className="h-28 w-28 rounded-xl object-cover"
+                      className="aspect-square w-full max-w-[108px] rounded-xl object-cover"
                     />
-                    <span className="font-display mt-2.5 text-lg font-semibold text-[#FAF6EE]">
+                    <span className="font-display mt-2 text-sm font-semibold leading-tight text-[#FAF6EE] sm:text-lg">
                       {mascot.name}
                     </span>
-                    <span className="text-[11px] text-[#CBD5E8]">{mascot.role}</span>
+                    <span className="mt-0.5 hidden text-[11px] text-[#CBD5E8] sm:block">
+                      {mascot.role}
+                    </span>
                   </button>
                 )
               })}

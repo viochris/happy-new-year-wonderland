@@ -180,7 +180,7 @@ export function StageLanterns({
                   key={item.id}
                   type="button"
                   onClick={(e) => openEnvelope(item, e.currentTarget)}
-                  className={`sky-lantern-card press-scale hover-lift flex min-h-28 flex-col justify-between rounded-xl border p-4 text-left ${item.offsetClass} ${
+                  className={`sky-lantern-card press-scale hover-lift flex min-h-28 flex-col justify-between rounded-xl border p-4 text-left ${
                     isOpened
                       ? 'border-[#F7D060]/70 bg-[#070B19]/90'
                       : 'border-[#FF9F45]/35 bg-[#070B19]/75 hover:border-[#F7D060]'

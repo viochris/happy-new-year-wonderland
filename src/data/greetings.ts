@@ -47,13 +47,51 @@ export interface WaxSealMeta {
   label: string
 }
 
+export interface FireworksVideoClip {
+  id: string
+  title: string
+  location: string
+  videoPath: string
+  posterPath: string
+  caption: string
+}
+
 export interface LoungeScene {
   id: string
   title: string
   subtitle: string
   imagePath: string
+  videoPath?: string
+  posterPath?: string
   alt: string
 }
+
+export const FIREWORKS_VIDEOS: readonly FireworksVideoClip[] = [
+  {
+    id: 'summer-sky',
+    title: 'Grand Finale',
+    location: 'Night Sky Show',
+    videoPath: 'media/fireworks-summer.mp4',
+    posterPath: 'media/poster-summer.jpg',
+    caption: 'Full sky finale filled with glowing bursts and celebration.',
+  },
+  {
+    id: 'malta-harbor',
+    title: 'Harbor Festival',
+    location: 'St. Pauls Bay, Malta',
+    videoPath: 'media/fireworks-malta.mp4',
+    posterPath: 'media/poster-malta.jpg',
+    caption: 'International fireworks lighting up the waterfront night.',
+  },
+  {
+    id: 'buenos-aires',
+    title: 'City Skyline',
+    location: 'Buenos Aires',
+    videoPath: 'media/fireworks-buenos-aires.mp4',
+    posterPath: 'media/poster-buenos-aires.jpg',
+    caption: 'Midnight street lights and fireworks celebrating the New Year.',
+  },
+]
 
 export const CELEBRATION_MASCOTS: readonly CelebrationMascot[] = [
   {
@@ -169,17 +207,21 @@ export const SKY_ENVELOPE_WISHES: readonly SkyEnvelopeWish[] = [
 export const LOUNGE_SCENES: readonly LoungeScene[] = [
   {
     id: 'midnight-burst',
-    title: 'Midnight Burst',
-    subtitle: 'Vivid rooftop fireworks cascading across the harbor',
-    imagePath: 'media/fireworks-loop.gif',
-    alt: 'Colorful animated New Year fireworks bursting across the dark night sky',
+    title: 'Harbor Festival',
+    subtitle: 'International fireworks lighting up the night harbor',
+    imagePath: 'media/poster-malta.jpg',
+    videoPath: 'media/fireworks-malta.mp4',
+    posterPath: 'media/poster-malta.jpg',
+    alt: 'Real New Year style fireworks blooming over the waterfront harbor',
   },
   {
     id: 'golden-shower',
-    title: 'Golden Shower',
-    subtitle: 'Radiant golden chrysanthemum bursts above the city',
-    imagePath: 'media/sparkler-loop.gif',
-    alt: 'Golden animated New Year fireworks illuminating the midnight sky',
+    title: 'Grand Finale',
+    subtitle: 'Full sky finale cascading across the dark horizon',
+    imagePath: 'media/poster-summer.jpg',
+    videoPath: 'media/fireworks-summer.mp4',
+    posterPath: 'media/poster-summer.jpg',
+    alt: 'Radiant golden fireworks bursting continuously across the night sky',
   },
   {
     id: 'paris-eve',
