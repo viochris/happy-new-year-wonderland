@@ -4,6 +4,7 @@
 
 **An interactive, multi-stage New Year celebration theater built with React 19, TypeScript, Tailwind CSS v4, GSAP, dual-layer HTML5 Canvas fireworks, real worldwide fireworks cinema reels, floating sky lanterns, rooftop companion mascots, Web Audio synthesis, and shareable WhatsApp keepsake greeting cards.**
 
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-happy--new--year--wonderland--xmar.vercel.app-C49A3A?style=for-the-badge&logo=vercel&logoColor=white)](https://happy-new-year-wonderland-xmar.vercel.app/)
 [![GitHub Repo](https://img.shields.io/badge/GitHub-viochris%2Fhappy--new--year--wonderland-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/viochris/happy-new-year-wonderland)
 [![React](https://img.shields.io/badge/React_19-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)](https://react.dev/)
 [![TypeScript](https://img.shields.io/badge/TypeScript_5.7-007ACC?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
@@ -20,7 +21,7 @@
 
 <br />
 
-**[Overview](#overview)** · **[Visual Direction](#visual-direction-and-design-system)** · **[Features](#features-and-interactive-stages)** · **[Screenshots](#screenshots)** · **[Audio System](#audio-system-and-browser-autoplay)** · **[Architecture](#architecture-and-rendering-pipeline)** · **[Getting Started](#getting-started)** · **[Deployment](#production-build-and-deployment)** · **[Troubleshooting](#troubleshooting)**
+**[Live Demo](https://happy-new-year-wonderland-xmar.vercel.app/)** · **[Overview](#overview)** · **[Visual Direction](#visual-direction-and-design-system)** · **[Features](#features-and-interactive-stages)** · **[Screenshots](#screenshots)** · **[Audio System](#audio-system-and-browser-autoplay)** · **[Architecture](#architecture-and-rendering-pipeline)** · **[Getting Started](#getting-started)** · **[Deployment](#production-build-and-deployment)** · **[Troubleshooting](#troubleshooting)**
 
 </div>
 
