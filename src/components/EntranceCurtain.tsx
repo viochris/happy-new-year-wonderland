@@ -26,12 +26,6 @@ export function EntranceCurtain({
       <div className="modal-reveal relative w-full max-w-xl overflow-hidden rounded-2xl border border-[#F7D060]/45 bg-gradient-to-b from-[#131936] to-[#090D1F] px-6 py-9 text-center shadow-2xl sm:px-10 sm:py-11">
         <CardFiligree />
 
-        {/* Crossed Champagne Ribbon Accent */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-14 h-px bg-gradient-to-r from-transparent via-[#F7D060]/45 to-transparent"
-        />
-
         {/* Circular Watch Crest */}
         <div className="mx-auto mb-4 h-20 w-20 overflow-hidden rounded-full border-2 border-[#F7D060]/65 bg-[#070B19] p-1 shadow-lg">
           <img
