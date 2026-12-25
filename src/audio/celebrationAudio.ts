@@ -169,16 +169,24 @@ class CelebrationAudioEngine {
 
     if (!this.ctx) {
       this.ctx = new AudioCtx()
+      const compressor = this.ctx.createDynamicsCompressor()
+      compressor.threshold.value = -10
+      compressor.knee.value = 12
+      compressor.ratio.value = 4
+      compressor.attack.value = 0.005
+      compressor.release.value = 0.12
+      compressor.connect(this.ctx.destination)
+
       this.masterGain = this.ctx.createGain()
-      this.masterGain.gain.value = this.isMuted ? 0 : 0.85
-      this.masterGain.connect(this.ctx.destination)
+      this.masterGain.gain.value = this.isMuted ? 0 : 1.0
+      this.masterGain.connect(compressor)
 
       this.musicGain = this.ctx.createGain()
-      this.musicGain.gain.value = 0.4
+      this.musicGain.gain.value = 0.95
       this.musicGain.connect(this.masterGain)
 
       this.sfxGain = this.ctx.createGain()
-      this.sfxGain.gain.value = 0.72
+      this.sfxGain.gain.value = 1.0
       this.sfxGain.connect(this.masterGain)
     }
 
@@ -280,7 +288,7 @@ class CelebrationAudioEngine {
   private updateMasterVolume(): void {
     if (!this.masterGain || !this.ctx) return
     this.masterGain.gain.setTargetAtTime(
-      this.isMuted ? 0 : 0.85,
+      this.isMuted ? 0 : 1.0,
       this.ctx.currentTime,
       0.04,
     )
@@ -291,7 +299,7 @@ class CelebrationAudioEngine {
       if (!this.oggElement) {
         this.oggElement = new Audio(assetUrl('audio/auld-lang-syne.ogg'))
         this.oggElement.loop = true
-        this.oggElement.volume = 0.45
+        this.oggElement.volume = 0.95
       }
       this.oggElement.muted = this.isMuted
       await this.oggElement.play()
@@ -365,18 +373,18 @@ class CelebrationAudioEngine {
     pad.frequency.setValueAtTime(freq * 0.5, startTime)
 
     env.gain.setValueAtTime(0.0001, startTime)
-    env.gain.linearRampToValueAtTime(0.24, startTime + 0.015)
+    env.gain.linearRampToValueAtTime(0.48, startTime + 0.015)
     env.gain.exponentialRampToValueAtTime(
       0.001,
       startTime + Math.max(0.45, duration * 1.4),
     )
 
     padEnv.gain.setValueAtTime(0.0001, startTime)
-    padEnv.gain.linearRampToValueAtTime(0.06, startTime + 0.08)
+    padEnv.gain.linearRampToValueAtTime(0.14, startTime + 0.08)
     padEnv.gain.exponentialRampToValueAtTime(0.001, startTime + duration + 0.35)
 
     const overtoneGain = this.ctx.createGain()
-    overtoneGain.gain.value = 0.16
+    overtoneGain.gain.value = 0.26
 
     osc.connect(env)
     overtone.connect(overtoneGain)
@@ -420,7 +428,7 @@ class CelebrationAudioEngine {
     shimmerGain.gain.value = 0.14
 
     gain.gain.setValueAtTime(0.001, now)
-    gain.gain.linearRampToValueAtTime(0.18, now + 0.012)
+    gain.gain.linearRampToValueAtTime(0.32, now + 0.012)
     gain.gain.exponentialRampToValueAtTime(0.001, now + 0.55)
 
     osc.connect(gain)
@@ -488,7 +496,7 @@ class CelebrationAudioEngine {
     thump.type = 'triangle'
     thump.frequency.setValueAtTime(140, now)
     thump.frequency.exponentialRampToValueAtTime(42, now + 0.25)
-    thumpGain.gain.setValueAtTime(0.28, now)
+    thumpGain.gain.setValueAtTime(0.45, now)
     thumpGain.gain.exponentialRampToValueAtTime(0.001, now + 0.28)
     thump.connect(thumpGain)
     thumpGain.connect(this.sfxGain)
@@ -510,7 +518,7 @@ class CelebrationAudioEngine {
     filter.Q.setValueAtTime(0.9, now)
 
     const noiseGain = ctx.createGain()
-    noiseGain.gain.setValueAtTime(0.24, now)
+    noiseGain.gain.setValueAtTime(0.38, now)
     noiseGain.gain.exponentialRampToValueAtTime(0.001, now + 0.38)
 
     noise.connect(filter)
@@ -592,7 +600,7 @@ class CelebrationAudioEngine {
     bp.frequency.setValueAtTime(320, now)
     bp.frequency.exponentialRampToValueAtTime(920, now + 0.4)
     const gain = ctx.createGain()
-    gain.gain.setValueAtTime(0.14, now)
+    gain.gain.setValueAtTime(0.28, now)
     gain.gain.exponentialRampToValueAtTime(0.001, now + 0.45)
     src.connect(bp)
     bp.connect(gain)
@@ -614,7 +622,7 @@ class CelebrationAudioEngine {
       osc.type = 'sine'
       osc.frequency.setValueAtTime(freq, start)
       gain.gain.setValueAtTime(0.001, start)
-      gain.gain.linearRampToValueAtTime(0.16, start + 0.015)
+      gain.gain.linearRampToValueAtTime(0.3, start + 0.015)
       gain.gain.exponentialRampToValueAtTime(0.001, start + 0.48)
       osc.connect(gain)
       gain.connect(this.sfxGain!)
@@ -637,7 +645,7 @@ class CelebrationAudioEngine {
       osc.type = 'sine'
       osc.frequency.setValueAtTime(freq, start)
       gain.gain.setValueAtTime(0.001, start)
-      gain.gain.linearRampToValueAtTime(0.14, start + 0.012)
+      gain.gain.linearRampToValueAtTime(0.28, start + 0.012)
       gain.gain.exponentialRampToValueAtTime(0.001, start + 0.36)
       osc.connect(gain)
       gain.connect(this.sfxGain!)
