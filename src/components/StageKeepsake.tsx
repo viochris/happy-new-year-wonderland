@@ -535,10 +535,12 @@ export function StageKeepsake({
                       Celebration Toast · {upcomingYear}
                     </p>
                     <p
-                      className={`${activeFont.className} mt-1 text-3xl sm:text-4xl`}
+                      className={`${activeFont.className} mt-1 text-3xl leading-snug sm:text-4xl`}
                       style={{ color: activeMood.accentHex }}
                     >
-                      Warmly, {card.from}
+                      Warmly,
+                      <br />
+                      {card.from}
                     </p>
                   </div>
 

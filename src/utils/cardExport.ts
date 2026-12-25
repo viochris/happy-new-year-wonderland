@@ -247,7 +247,7 @@ export async function renderCardToPngDataUrl(
     (sum, line) => sum + (line === '' ? lineHeight * 0.65 : lineHeight),
     0,
   )
-  const footerHeight = 175
+  const footerHeight = 230
   const height = Math.max(820, Math.ceil(headerHeight + salutationSpace + bodyHeight + footerHeight))
 
   const canvas = document.createElement('canvas')
@@ -357,13 +357,14 @@ export async function renderCardToPngDataUrl(
   ctx.fillText(`CELEBRATION TOAST · ${options.year}`, padX, dividerY + 46)
 
   ctx.fillStyle = palette.accent
-  const sigSize = options.font === 'great-vibes' ? 60 : 46
+  const sigSize = options.font === 'great-vibes' ? 58 : 44
   ctx.font = `600 ${sigSize}px ${fontFamily}`
-  ctx.fillText(`Warmly, ${options.from || 'Silvio Christian, Joe'}`, padX, dividerY + 108)
+  ctx.fillText('Warmly,', padX, dividerY + 102)
+  ctx.fillText(options.from || 'Silvio Christian, Joe', padX, dividerY + 102 + Math.round(sigSize * 1.15))
 
   // Wax Seal Badge
   const sealCx = width - padX - 46
-  const sealCy = dividerY + 74
+  const sealCy = dividerY + 104
   ctx.beginPath()
   ctx.arc(sealCx, sealCy, 46, 0, Math.PI * 2)
   ctx.fillStyle = palette.sealBg
