@@ -186,12 +186,11 @@ export function StageKeepsake({
       seal: card.seal,
     })
 
-    // Draft companion message for WhatsApp (user can review and adjust anytime)
     const companionText = [
-      `Happy New Year ${upcomingYear}, ${card.to}!`,
+      `Happy New Year ${upcomingYear}!`,
       `I prepared a small New Year greeting card with fireworks, music, and a personal note just for you.`,
       `Open your card here: ${shareUrl}`,
-      `With warm wishes, ${card.from}`,
+      `With warm wishes,\n${card.from}`,
     ].join('\n\n')
 
     const dataUrl = await renderCardToPngDataUrl({
