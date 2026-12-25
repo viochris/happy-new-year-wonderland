@@ -97,7 +97,7 @@ export function GalaTopBar({
             type="button"
             onClick={onToggleMusic}
             aria-pressed={audioState.isPlaying}
-            className={`press-scale inline-flex min-h-11 items-center justify-center gap-1.5 whitespace-nowrap rounded-xl px-3 text-xs font-semibold ${
+            className={`press-scale inline-flex min-h-11 items-center justify-center gap-1.5 whitespace-nowrap rounded-xl px-3 text-xs font-semibold sm:w-[116px] ${
               audioState.isPlaying
                 ? 'bg-[#FF9F45] text-[#070B19]'
                 : 'border border-[#FAF6EE]/20 bg-[#070B19]/70 text-[#FAF6EE] hover:border-[#F7D060]'
@@ -119,7 +119,7 @@ export function GalaTopBar({
             type="button"
             onClick={onToggleMotion}
             aria-pressed={motionPaused}
-            className={`press-scale min-h-11 whitespace-nowrap rounded-xl border px-3 text-xs font-semibold ${
+            className={`press-scale min-h-11 whitespace-nowrap rounded-xl border px-3 text-xs font-semibold sm:w-[118px] ${
               motionPaused
                 ? 'border-[#F7D060] bg-[#F7D060]/20 text-[#F7D060]'
                 : 'border-[#FAF6EE]/20 bg-[#070B19]/70 text-[#FAF6EE] hover:border-[#F7D060] hover:text-[#F7D060]'
