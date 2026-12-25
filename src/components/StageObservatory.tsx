@@ -142,8 +142,8 @@ export function StageObservatory({
             )}
           </button>
 
-          {/* Clean Caption & Icon Control Bar below Video (no overlap on mobile) */}
-          <div className="flex items-center justify-between gap-3 border-t border-[#FAF6EE]/10 bg-[#070B19]/95 px-3.5 py-3 sm:px-4">
+          {/* Clean Centered Caption & Icon Control Bar below Video */}
+          <div className="relative flex flex-col items-center justify-center gap-2.5 border-t border-[#FAF6EE]/10 bg-[#070B19]/95 px-4 py-3.5 text-center sm:px-16">
             <div className="min-w-0">
               <p className="font-gala text-xs tracking-widest text-[#F7D060] sm:text-sm">
                 {activeClip.location.toUpperCase()}
@@ -161,7 +161,7 @@ export function StageObservatory({
               }}
               aria-label={shouldPauseVideo ? 'Play video' : 'Pause video'}
               aria-pressed={shouldPauseVideo}
-              className="press-scale inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#F7D060]/60 bg-[#0B1024] text-[#F7D060] hover:bg-[#F7D060] hover:text-[#070B19]"
+              className="press-scale inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#F7D060]/60 bg-[#0B1024] text-[#F7D060] hover:bg-[#F7D060] hover:text-[#070B19] sm:absolute sm:right-4 sm:top-1/2 sm:-translate-y-1/2"
             >
               {shouldPauseVideo ? (
                 <PlayGlyph className="ml-0.5 h-5 w-5" />

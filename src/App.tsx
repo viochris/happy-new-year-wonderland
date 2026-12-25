@@ -207,8 +207,8 @@ export function App() {
       </div>
 
       <footer className="relative z-10 mx-auto w-full max-w-[1040px] px-4 pb-[max(2rem,env(safe-area-inset-bottom))] pt-2 sm:px-6">
-        <div className="flex flex-col items-center justify-between gap-3 rounded-2xl border border-[#FAF6EE]/12 bg-[#070B19]/78 px-5 py-3.5 text-center backdrop-blur-md sm:flex-row sm:text-left">
-          <p className="text-xs text-[#CBD5E8]">
+        <div className="flex flex-col items-center justify-center gap-3 rounded-2xl border border-[#FAF6EE]/12 bg-[#070B19]/78 px-5 py-4 text-center backdrop-blur-md">
+          <p className="text-xs text-[#CBD5E8] sm:text-sm">
             Happy New Year {target.year} · Midnight Gala Observatory ·{' '}
             {TRACK_LABELS[audioState.track]}
           </p>
@@ -220,7 +220,7 @@ export function App() {
                 showNotice(audioState.isMuted ? 'Audio unmuted.' : 'Audio muted.')
               }}
               aria-pressed={audioState.isMuted}
-              className="press-scale min-h-10 rounded-lg border border-[#FAF6EE]/15 px-3 text-xs font-medium text-[#CBD5E8] hover:border-[#F7D060] hover:text-[#FAF6EE]"
+              className="press-scale min-h-10 rounded-lg border border-[#FAF6EE]/18 bg-[#0B1024]/70 px-4 text-xs font-medium text-[#CBD5E8] hover:border-[#F7D060] hover:text-[#FAF6EE]"
             >
               {audioState.isMuted ? 'Unmute Audio' : 'Mute Audio'}
             </button>
@@ -228,7 +228,7 @@ export function App() {
               type="button"
               onClick={() => setMotionPaused((prev) => !prev)}
               aria-pressed={motionPaused}
-              className="press-scale min-h-10 rounded-lg border border-[#FAF6EE]/15 px-3 text-xs font-medium text-[#CBD5E8] hover:border-[#F7D060] hover:text-[#FAF6EE]"
+              className="press-scale min-h-10 rounded-lg border border-[#FAF6EE]/18 bg-[#0B1024]/70 px-4 text-xs font-medium text-[#CBD5E8] hover:border-[#F7D060] hover:text-[#FAF6EE]"
             >
               {motionPaused ? 'Resume Sky Motion' : 'Pause Sky Motion'}
             </button>
