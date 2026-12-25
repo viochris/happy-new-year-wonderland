@@ -43,7 +43,7 @@ export function StageKeepsake({
   const rotateXTo = useRef<((val: number) => void) | null>(null)
   const rotateYTo = useRef<((val: number) => void) | null>(null)
 
-  const [isEnvelopeOpen, setIsEnvelopeOpen] = useState(true)
+  const [isEnvelopeOpen, setIsEnvelopeOpen] = useState(false)
   const [copyStatus, setCopyStatus] = useState<'idle' | 'copied' | 'fallback'>('idle')
   const [downloadStatus, setDownloadStatus] = useState<'idle' | 'working' | 'done'>('idle')
   const [shareUrlPreview, setShareUrlPreview] = useState('')
