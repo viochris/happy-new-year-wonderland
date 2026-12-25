@@ -20,8 +20,10 @@ interface GalaTopBarProps {
   onSelectStage: (stage: StageId) => void
   onOpenEditCard: () => void
   audioState: AudioStateSnapshot
+  motionPaused: boolean
   onToggleMusic: () => void
   onNextSong: () => void
+  onToggleMotion: () => void
   onTriggerFireworks: () => void
 }
 
@@ -30,12 +32,14 @@ export function GalaTopBar({
   onSelectStage,
   onOpenEditCard,
   audioState,
+  motionPaused,
   onToggleMusic,
   onNextSong,
+  onToggleMotion,
   onTriggerFireworks,
 }: GalaTopBarProps) {
   return (
-    <header className="relative z-20 mx-auto w-full max-w-[1140px] px-3 pt-[max(3.5rem,calc(env(safe-area-inset-top)+3rem))] sm:px-6 sm:pt-14">
+    <header className="relative z-20 mx-auto w-full max-w-[1220px] px-3 pt-[max(3.5rem,calc(env(safe-area-inset-top)+3rem))] sm:px-6 sm:pt-14">
       <div className="flex flex-col items-center justify-between gap-2.5 lg:flex-row">
         {/* 4-Stage Theater Rail */}
         <nav
@@ -79,7 +83,7 @@ export function GalaTopBar({
           </div>
         </nav>
 
-        {/* Streamlined 4 High-Impact Utility Controls */}
+        {/* Streamlined High-Impact Utility Controls */}
         <div className="grid w-full grid-cols-2 gap-1.5 rounded-2xl border border-[#FAF6EE]/18 bg-[#0B1024]/82 p-1.5 backdrop-blur-md sm:flex sm:w-auto sm:flex-wrap sm:items-center sm:justify-center lg:flex-nowrap">
           <button
             type="button"
@@ -113,8 +117,21 @@ export function GalaTopBar({
 
           <button
             type="button"
+            onClick={onToggleMotion}
+            aria-pressed={motionPaused}
+            className={`press-scale min-h-11 whitespace-nowrap rounded-xl border px-3 text-xs font-semibold ${
+              motionPaused
+                ? 'border-[#F7D060] bg-[#F7D060]/20 text-[#F7D060]'
+                : 'border-[#FAF6EE]/20 bg-[#070B19]/70 text-[#FAF6EE] hover:border-[#F7D060] hover:text-[#F7D060]'
+            }`}
+          >
+            {motionPaused ? 'Resume Motion' : 'Pause Motion'}
+          </button>
+
+          <button
+            type="button"
             onClick={onTriggerFireworks}
-            className="press-scale inline-flex min-h-11 items-center justify-center gap-1.5 whitespace-nowrap rounded-xl bg-[#F472B6] px-3 text-xs font-semibold text-[#070B19] hover:bg-[#f9a8d4]"
+            className="press-scale col-span-2 inline-flex min-h-11 items-center justify-center gap-1.5 whitespace-nowrap rounded-xl bg-[#F472B6] px-3 text-xs font-semibold text-[#070B19] hover:bg-[#f9a8d4] sm:col-span-1"
           >
             <SparklerGlyph className="h-3.5 w-3.5 shrink-0" />
             <span>Fireworks!</span>

@@ -134,6 +134,7 @@ export function App() {
           }}
           onOpenEditCard={() => setIsEditModalOpen(true)}
           audioState={audioState}
+          motionPaused={motionPaused}
           onToggleMusic={() => {
             celebrationAudio.toggleMusic()
             showNotice(
@@ -145,6 +146,13 @@ export function App() {
           onNextSong={() => {
             const nextTrack = celebrationAudio.cycleTrackAndPlay()
             showNotice(`Now Playing: ${TRACK_LABELS[nextTrack]}`)
+          }}
+          onToggleMotion={() => {
+            setMotionPaused((prev) => {
+              const next = !prev
+              showNotice(next ? 'Sky motion paused.' : 'Sky motion resumed.')
+              return next
+            })
           }}
           onTriggerFireworks={() => {
             fireworksRef.current?.launchSalvo()
@@ -192,32 +200,14 @@ export function App() {
       </div>
 
       <footer className="relative z-10 mx-auto w-full max-w-[1040px] px-4 pb-[max(2rem,env(safe-area-inset-bottom))] pt-2 sm:px-6">
-        <div className="flex flex-col items-center justify-center gap-3 rounded-2xl border border-[#FAF6EE]/12 bg-[#070B19]/78 px-5 py-4 text-center backdrop-blur-md">
+        <div className="flex flex-col items-center justify-center gap-1 rounded-2xl border border-[#FAF6EE]/12 bg-[#070B19]/78 px-5 py-4 text-center backdrop-blur-md">
           <p className="text-xs text-[#CBD5E8] sm:text-sm">
             Happy New Year {target.year} · Midnight Gala Observatory ·{' '}
             {TRACK_LABELS[audioState.track]}
           </p>
-          <div className="flex flex-wrap items-center justify-center gap-3">
-            <button
-              type="button"
-              onClick={() => {
-                celebrationAudio.toggleMute()
-                showNotice(audioState.isMuted ? 'Audio unmuted.' : 'Audio muted.')
-              }}
-              aria-pressed={audioState.isMuted}
-              className="press-scale min-h-10 rounded-lg border border-[#FAF6EE]/18 bg-[#0B1024]/70 px-4 text-xs font-medium text-[#CBD5E8] hover:border-[#F7D060] hover:text-[#FAF6EE]"
-            >
-              {audioState.isMuted ? 'Unmute Audio' : 'Mute Audio'}
-            </button>
-            <button
-              type="button"
-              onClick={() => setMotionPaused((prev) => !prev)}
-              aria-pressed={motionPaused}
-              className="press-scale min-h-10 rounded-lg border border-[#FAF6EE]/18 bg-[#0B1024]/70 px-4 text-xs font-medium text-[#CBD5E8] hover:border-[#F7D060] hover:text-[#FAF6EE]"
-            >
-              {motionPaused ? 'Resume Sky Motion' : 'Pause Sky Motion'}
-            </button>
-          </div>
+          <p className="text-xs font-medium text-[#F7D060]/90">
+            Built by Silvio Christian, Joe with AI assistance
+          </p>
         </div>
       </footer>
 
