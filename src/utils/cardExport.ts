@@ -75,7 +75,7 @@ function wrapLines(
     }
   }
   if (current) lines.push(current)
-  return lines.slice(0, 8)
+  return lines.slice(0, 12)
 }
 
 export function renderCardToPngDataUrl(options: ExportCardOptions): string {
@@ -115,13 +115,13 @@ export function renderCardToPngDataUrl(options: ExportCardOptions): string {
 
   // Body Message
   ctx.fillStyle = palette.text
-  const bodySize = options.font === 'great-vibes' ? 42 : 34
+  const bodySize = options.font === 'great-vibes' ? 38 : 30
   ctx.font = `500 ${bodySize}px ${fontFamily}`
   const lines = wrapLines(ctx, options.msg, 1010)
-  let y = 312
+  let y = 296
   for (const line of lines) {
     ctx.fillText(line, 92, y)
-    y += bodySize * 1.45
+    y += bodySize * 1.42
   }
 
   // Divider & Signature

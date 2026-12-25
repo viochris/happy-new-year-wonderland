@@ -53,7 +53,7 @@ const VALID_SEALS: readonly WaxSealId[] = [
 export const DEFAULT_CARD_DATA: GreetingCardData = {
   to: 'Friend',
   from: 'Someone thinking of you',
-  msg: 'May the coming year bring quiet mornings, bright laughter, and midnight skies full of new hope.',
+  msg: 'As the final seconds of this year fade into midnight, I wanted to send you a heartfelt wish from afar. May the new year greet you with calm mornings, good health, warm gatherings around full tables, and quiet moments of joy. Thank you for every kindness and laugh we shared. Here is to brave dreams, gentle days, and brighter horizons waiting ahead of you.',
   mood: 'midnight-gold',
   font: 'great-vibes',
   seal: 'starburst',
@@ -85,7 +85,7 @@ export function parseGreetingParams(search: string): GreetingCardData {
   const params = new URLSearchParams(search)
   const to = sanitizeField(params.get('to'), 48)
   const from = sanitizeField(params.get('from'), 48)
-  const msg = sanitizeField(params.get('msg'), 280)
+  const msg = sanitizeField(params.get('msg'), 600)
   const normalizedMood = normalizeCardMood(params.get('mood'))
   const rawFont = params.get('font')
   const rawSeal = params.get('seal')
@@ -127,7 +127,7 @@ export function buildShareUrl(
 
   const to = sanitizeField(data.to, 48)
   const from = sanitizeField(data.from, 48)
-  const msg = sanitizeField(data.msg, 280)
+  const msg = sanitizeField(data.msg, 600)
 
   if (to) params.set('to', to)
   if (from) params.set('from', from)

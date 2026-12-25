@@ -327,18 +327,18 @@ export const WAX_SEALS: readonly WaxSealMeta[] = [
 export const QUICK_WISH_TEMPLATES: readonly { label: string; text: string }[] = [
   {
     label: 'Warm & Heartfelt',
-    text: 'Wishing you a year overflowing with calm mornings, good health, and moments that make you smile without even trying.',
+    text: 'As the new year arrives, I wish you calm mornings, steady health, and moments that make you smile without even trying. May every quiet effort you made this past year blossom into something wonderful, and may peace follow you through every single season ahead.',
   },
   {
     label: 'Champagne Toast',
-    text: 'Raising a glass to everything you achieved and every bright adventure waiting on the other side of midnight!',
+    text: 'Raising a tall glass to everything you overcame, every memory that kept you warm, and every bright adventure waiting just past midnight. May this new year surprise you with bold opportunities, unforgettable laughter, and good company wherever you go!',
   },
   {
     label: 'Cozy Lantern Wish',
-    text: 'Sending a sky lantern full of gratitude your way. May every dream you carry into this year glow brightly.',
+    text: 'Sending a glowing sky lantern filled with gratitude your way tonight. Thank you for bringing kindness and light into the past year. May every hope you carry quietly in your heart rise brightly and find its way home throughout the coming year.',
   },
   {
     label: 'Family Blessing',
-    text: 'May our family gather often around warm tables, share endless laughter, and walk into the new year hand in hand.',
+    text: 'May our family gather often around warm tables, share endless stories and laughter, and walk into the new year hand in hand. Wishing everyone health that stays strong, homes filled with comfort, and countless happy milestones worth celebrating together.',
   },
 ]
