@@ -82,6 +82,23 @@ export function CloseCrossGlyph(props: IconProps) {
   )
 }
 
+export function PlayGlyph(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" {...props}>
+      <path d="M7.5 5.2a1 1 0 0 1 1.52-.85l10.6 6.8a1 1 0 0 1 0 1.7l-10.6 6.8a1 1 0 0 1-1.52-.85V5.2z" />
+    </svg>
+  )
+}
+
+export function PauseGlyph(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" {...props}>
+      <rect x="6.5" y="4.5" width="4" height="15" rx="1.2" />
+      <rect x="13.5" y="4.5" width="4" height="15" rx="1.2" />
+    </svg>
+  )
+}
+
 export function SealIconById({
   seal,
   className,

@@ -8,7 +8,7 @@ import { FIREWORKS_VIDEOS } from '../data/greetings'
 import { assetUrl } from '../utils/assetUrl'
 import type { GreetingCardData } from '../utils/cardParams'
 import { CardFiligree } from './GalaDecorations'
-import { SparklerGlyph } from './Icons'
+import { PauseGlyph, PlayGlyph, SparklerGlyph } from './Icons'
 
 interface StageObservatoryProps {
   target: NewYearTarget
@@ -64,6 +64,10 @@ export function StageObservatory({
     setClipIdx((prev) => (prev + 1) % FIREWORKS_VIDEOS.length)
   }
 
+  const toggleVideoPlayback = () => {
+    setVideoPaused((prev) => !prev)
+  }
+
   return (
     <section
       aria-labelledby="observatory-heading"
@@ -103,22 +107,43 @@ export function StageObservatory({
         <CardFiligree />
 
         <div className="relative overflow-hidden rounded-xl border border-[#FAF6EE]/15 bg-[#070B19]">
-          <video
-            key={activeClip.id}
-            ref={videoRef}
-            src={assetUrl(activeClip.videoPath)}
-            poster={assetUrl(activeClip.posterPath)}
-            autoPlay={!shouldPauseVideo}
-            muted
-            playsInline
-            preload="metadata"
-            onEnded={handleVideoEnded}
-            aria-label={`${activeClip.title} fireworks celebration video`}
-            className="aspect-video w-full object-cover"
-          />
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation()
+              toggleVideoPlayback()
+            }}
+            aria-label={shouldPauseVideo ? 'Play fireworks video' : 'Pause fireworks video'}
+            aria-pressed={shouldPauseVideo}
+            className="group relative block w-full overflow-hidden bg-[#070B19] text-left focus-visible:outline-offset-[-3px]"
+          >
+            <video
+              key={activeClip.id}
+              ref={videoRef}
+              src={assetUrl(activeClip.videoPath)}
+              poster={assetUrl(activeClip.posterPath)}
+              autoPlay={!shouldPauseVideo}
+              muted
+              playsInline
+              preload="metadata"
+              onEnded={handleVideoEnded}
+              aria-label={`${activeClip.title} fireworks celebration video`}
+              className="aspect-video w-full object-cover"
+            />
+            {shouldPauseVideo && (
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 flex items-center justify-center bg-[#070B19]/35"
+              >
+                <span className="flex h-16 w-16 items-center justify-center rounded-full border border-[#F7D060]/70 bg-[#070B19]/80 text-[#F7D060] shadow-xl backdrop-blur-sm">
+                  <PlayGlyph className="ml-1 h-7 w-7" />
+                </span>
+              </span>
+            )}
+          </button>
 
-          {/* Clean Caption & Control Bar below Video (no overlap on mobile) */}
-          <div className="flex flex-col gap-2.5 border-t border-[#FAF6EE]/10 bg-[#070B19]/95 px-3.5 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-4">
+          {/* Clean Caption & Icon Control Bar below Video (no overlap on mobile) */}
+          <div className="flex items-center justify-between gap-3 border-t border-[#FAF6EE]/10 bg-[#070B19]/95 px-3.5 py-3 sm:px-4">
             <div className="min-w-0">
               <p className="font-gala text-xs tracking-widest text-[#F7D060] sm:text-sm">
                 {activeClip.location.toUpperCase()}
@@ -130,11 +155,19 @@ export function StageObservatory({
 
             <button
               type="button"
-              onClick={() => setVideoPaused((prev) => !prev)}
+              onClick={(e) => {
+                e.stopPropagation()
+                toggleVideoPlayback()
+              }}
+              aria-label={shouldPauseVideo ? 'Play video' : 'Pause video'}
               aria-pressed={shouldPauseVideo}
-              className="press-scale inline-flex min-h-10 shrink-0 items-center justify-center self-start rounded-lg border border-[#F7D060]/55 bg-[#0B1024] px-3.5 text-xs font-semibold text-[#F7D060] hover:bg-[#F7D060] hover:text-[#070B19] sm:self-auto"
+              className="press-scale inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#F7D060]/60 bg-[#0B1024] text-[#F7D060] hover:bg-[#F7D060] hover:text-[#070B19]"
             >
-              {shouldPauseVideo ? 'Play Video' : 'Pause Video'}
+              {shouldPauseVideo ? (
+                <PlayGlyph className="ml-0.5 h-5 w-5" />
+              ) : (
+                <PauseGlyph className="h-5 w-5" />
+              )}
             </button>
           </div>
         </div>
